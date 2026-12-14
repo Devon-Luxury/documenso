@@ -1,4 +1,5 @@
 // sort-imports-ignore
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import '../konva/skia-backend';
 
 import fs from 'node:fs';
@@ -10,16 +11,15 @@ import { msg } from '@lingui/core/macro';
 import type { Field, RecipientRole, Signature } from '@prisma/client';
 import { SigningStatus } from '@prisma/client';
 import Konva from 'konva';
-import { DateTime } from 'luxon';
 import { UAParser } from 'ua-parser-js';
 import { renderSVG } from 'uqr';
 
 import { NEXT_PUBLIC_WEBAPP_URL } from '../../constants/app';
-import { APP_I18N_OPTIONS } from '../../constants/i18n';
 import { getSignatureFontFamily } from '../../constants/pdf';
 import { RECIPIENT_ROLE_SIGNING_REASONS, RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
 import type { TDocumentAuditLogBaseSchema } from '../../types/document-audit-logs';
 import { svgToPng } from '../../utils/images/svg-to-png';
+import { formatPdfDateTime } from './format-pdf-date-time';
 import { ensureFontLibrary } from './helpers';
 
 type ColumnWidths = [number, number, number];
@@ -48,6 +48,8 @@ export type CertificateRecipient = {
 
 type GenerateCertificateOptions = {
   recipients: CertificateRecipient[];
+  /** Time zone of the document (document meta), used for localised dates. */
+  timezone?: string | null;
   envelopeId: string;
   qrToken: string | null;
   hidePoweredBy: boolean;
@@ -200,6 +202,7 @@ type RenderColumnOptions = {
     name: string;
     email: string;
   };
+  timezone?: string | null;
 };
 
 const renderColumnOne = (options: RenderColumnOptions) => {
@@ -409,7 +412,7 @@ const renderColumnTwo = (options: RenderColumnOptions) => {
 };
 
 const renderColumnThree = (options: RenderColumnOptions) => {
-  const { recipient, width, i18n, envelopeOwner } = options;
+  const { recipient, width, i18n, envelopeOwner, timezone } = options;
 
   const column = new Konva.Group();
 
@@ -424,21 +427,15 @@ const renderColumnThree = (options: RenderColumnOptions) => {
     {
       label: i18n._(msg`Sent`),
       value: recipient.logs.emailed
-        ? DateTime.fromJSDate(recipient.logs.emailed.createdAt)
-            .setLocale(APP_I18N_OPTIONS.defaultLocale)
-            .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+        ? formatPdfDateTime(recipient.logs.emailed.createdAt, i18n, timezone)
         : recipient.logs.sent
-          ? DateTime.fromJSDate(recipient.logs.sent.createdAt)
-              .setLocale(APP_I18N_OPTIONS.defaultLocale)
-              .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+          ? formatPdfDateTime(recipient.logs.sent.createdAt, i18n, timezone)
           : i18n._(msg`Unknown`),
     },
     {
       label: i18n._(msg`Viewed`),
       value: recipient.logs.opened
-        ? DateTime.fromJSDate(recipient.logs.opened.createdAt)
-            .setLocale(APP_I18N_OPTIONS.defaultLocale)
-            .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+        ? formatPdfDateTime(recipient.logs.opened.createdAt, i18n, timezone)
         : i18n._(msg`Unknown`),
     },
   ];
@@ -446,9 +443,7 @@ const renderColumnThree = (options: RenderColumnOptions) => {
   if (recipient.logs.rejected) {
     itemsToRender.push({
       label: i18n._(msg`Rejected`),
-      value: DateTime.fromJSDate(recipient.logs.rejected.createdAt)
-        .setLocale(APP_I18N_OPTIONS.defaultLocale)
-        .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)'),
+      value: formatPdfDateTime(recipient.logs.rejected.createdAt, i18n, timezone),
       labelFill: textRejectedRed,
       valueFill: textRejectedRed,
     });
@@ -456,9 +451,7 @@ const renderColumnThree = (options: RenderColumnOptions) => {
     itemsToRender.push({
       label: i18n._(msg`Signed`),
       value: recipient.logs.completed
-        ? DateTime.fromJSDate(recipient.logs.completed.createdAt)
-            .setLocale(APP_I18N_OPTIONS.defaultLocale)
-            .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)')
+        ? formatPdfDateTime(recipient.logs.completed.createdAt, i18n, timezone)
         : i18n._(msg`Unknown`),
     });
   }
@@ -498,10 +491,11 @@ type RenderRowOptions = {
     name: string;
     email: string;
   };
+  timezone?: string | null;
 };
 
 const renderRow = (options: RenderRowOptions) => {
-  const { recipient, columnWidths, i18n, envelopeOwner } = options;
+  const { recipient, columnWidths, i18n, envelopeOwner, timezone } = options;
 
   const rowGroup = new Konva.Group();
 
@@ -522,6 +516,7 @@ const renderRow = (options: RenderRowOptions) => {
     width: columnWidths[0],
     i18n,
     envelopeOwner,
+    timezone,
   });
   columnGroup.setAttrs({
     x: rowPadding,
@@ -534,6 +529,7 @@ const renderRow = (options: RenderRowOptions) => {
     width: columnWidths[1],
     i18n,
     envelopeOwner,
+    timezone,
   });
   columnTwoGroup.setAttrs({
     x: rowPadding + columnWidths[0],
@@ -547,6 +543,7 @@ const renderRow = (options: RenderRowOptions) => {
     width: columnWidths[2],
     i18n,
     envelopeOwner,
+    timezone,
   });
   columnThreeGroup.setAttrs({
     x: rowPadding + columnWidths[0] + columnWidths[1],
@@ -635,10 +632,11 @@ type GroupRowsIntoPagesOptions = {
     name: string;
     email: string;
   };
+  timezone?: string | null;
 };
 
 const groupRowsIntoPages = (options: GroupRowsIntoPagesOptions) => {
-  const { recipients, maxHeight, i18n, columnWidths, envelopeOwner } = options;
+  const { recipients, maxHeight, i18n, columnWidths, envelopeOwner, timezone } = options;
 
   const rowHeader = renderRowHeader({ columnWidths, i18n });
   const rowHeaderHeight = rowHeader.getClientRect().height;
@@ -650,7 +648,7 @@ const groupRowsIntoPages = (options: GroupRowsIntoPagesOptions) => {
 
   // Group rows into pages.
   for (const recipient of recipients) {
-    const row = renderRow({ recipient, columnWidths, i18n, envelopeOwner });
+    const row = renderRow({ recipient, columnWidths, i18n, envelopeOwner, timezone });
 
     const rowHeight = row.getClientRect().height;
 
@@ -722,6 +720,7 @@ export async function renderCertificate({
   hidePoweredBy,
   i18n,
   envelopeOwner,
+  timezone,
   pageWidth,
   pageHeight,
 }: GenerateCertificateOptions) {
@@ -750,6 +749,7 @@ export async function renderCertificate({
     columnWidths,
     i18n,
     envelopeOwner,
+    timezone,
   });
 
   const tables = renderTables({ groupedRows, columnWidths, i18n });

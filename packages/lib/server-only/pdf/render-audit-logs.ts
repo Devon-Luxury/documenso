@@ -1,4 +1,5 @@
 // sort-imports-ignore
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import '../konva/skia-backend';
 
 import fs from 'node:fs';
@@ -9,17 +10,15 @@ import type { I18n } from '@lingui/core';
 import { msg } from '@lingui/core/macro';
 import type { DocumentMeta, Envelope, RecipientRole } from '@prisma/client';
 import Konva from 'konva';
-import type { DateTimeFormatOptions } from 'luxon';
-import { DateTime } from 'luxon';
 import { match, P } from 'ts-pattern';
 import { UAParser } from 'ua-parser-js';
 
 import { DOCUMENT_STATUS } from '../../constants/document';
-import { APP_I18N_OPTIONS } from '../../constants/i18n';
 import { RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
 import type { TDocumentAuditLog } from '../../types/document-audit-logs';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '../../types/document-audit-logs';
 import { formatDocumentAuditLogAction } from '../../utils/document-audit-logs';
+import { formatAuditLogEntryDateTime, formatAuditLogTypeLabel, formatPdfDateTime } from './format-pdf-date-time';
 import { ensureFontLibrary } from './helpers';
 
 export type AuditLogRecipient = {
@@ -240,16 +239,12 @@ const renderOverviewCard = (options: RenderOverviewCardOptions) => {
 
   const createdAtLabel = renderOverviewCardLabels({
     label: i18n._(msg`Created At`),
-    text: DateTime.fromJSDate(envelope.createdAt)
-      .setLocale(APP_I18N_OPTIONS.defaultLocale)
-      .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)'),
+    text: formatPdfDateTime(envelope.createdAt, i18n, envelope.documentMeta?.timezone),
     width: columnWidth,
   });
   const lastUpdatedLabel = renderOverviewCardLabels({
     label: i18n._(msg`Last Updated`),
-    text: DateTime.fromJSDate(envelope.updatedAt)
-      .setLocale(APP_I18N_OPTIONS.defaultLocale)
-      .toFormat('yyyy-MM-dd hh:mm:ss a (ZZZZ)'),
+    text: formatPdfDateTime(envelope.updatedAt, i18n, envelope.documentMeta?.timezone),
     width: columnWidth,
     groupX: columnWidth + columnSpacing,
   });
@@ -303,10 +298,11 @@ type RenderRowOptions = {
   auditLog: TDocumentAuditLog;
   width: number;
   i18n: I18n;
+  timezone?: string | null;
 };
 
 const renderRow = (options: RenderRowOptions) => {
-  const { auditLog, width, i18n } = options;
+  const { auditLog, width, i18n, timezone } = options;
 
   const paddingWithinCard = 12;
 
@@ -330,7 +326,7 @@ const renderRow = (options: RenderRowOptions) => {
     x: indicatorWidth + indicatorPaddingRight,
     y: 0,
     width: columnWidth - indicatorWidth - indicatorPaddingRight,
-    text: auditLog.type.replace(/_/g, ' '),
+    text: formatAuditLogTypeLabel(i18n, auditLog.type),
     fontFamily: 'Inter',
     fontSize: textSm,
     fontStyle: fontMedium,
@@ -350,7 +346,7 @@ const renderRow = (options: RenderRowOptions) => {
   const auditLogTimestampText = new Konva.Text({
     x: columnWidth + columnSpacing,
     width: columnWidth,
-    text: DateTime.fromJSDate(auditLog.createdAt).setLocale(APP_I18N_OPTIONS.defaultLocale).toLocaleString(dateFormat),
+    text: formatAuditLogEntryDateTime(auditLog.createdAt, i18n, timezone),
     fontFamily: 'Inter',
     align: 'right',
     fontSize: textSm,
@@ -464,10 +460,11 @@ type GroupRowsIntoPagesOptions = {
   contentWidth: number;
   i18n: I18n;
   overviewCard: Konva.Group;
+  timezone?: string | null;
 };
 
 const groupRowsIntoPages = (options: GroupRowsIntoPagesOptions) => {
-  const { auditLogs, maxHeight, contentWidth, i18n, overviewCard } = options;
+  const { auditLogs, maxHeight, contentWidth, i18n, overviewCard, timezone } = options;
 
   const groupedRows: Konva.Group[][] = [[]];
 
@@ -479,7 +476,7 @@ const groupRowsIntoPages = (options: GroupRowsIntoPagesOptions) => {
 
   // Group rows into pages.
   for (const auditLog of auditLogs) {
-    const row = renderRow({ auditLog, width: contentWidth, i18n });
+    const row = renderRow({ auditLog, width: contentWidth, i18n, timezone });
 
     const rowHeight = row.getClientRect().height;
     const requiredHeight = rowHeight + rowPadding;
@@ -595,6 +592,7 @@ export async function renderAuditLogs({
     contentWidth,
     i18n,
     overviewCard,
+    timezone: envelope.documentMeta?.timezone,
   });
 
   const pageGroups = renderPages({
@@ -688,11 +686,6 @@ export async function renderAuditLogs({
 
   return pages;
 }
-
-const dateFormat: DateTimeFormatOptions = {
-  ...DateTime.DATETIME_SHORT,
-  hourCycle: 'h12',
-};
 
 /**
  * Get the color indicator for the audit log type
