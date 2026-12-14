@@ -1,0 +1,88 @@
+# Devon: builds the Docker image of this modified Documenso and stores it at ghcr.io/devon-luxury/documenso.
+# Runs only by hand (Actions → "Devon image" → Run workflow) and only in the repository Devon-Luxury/documenso.
+# The server never builds; it pulls exactly the digest printed at the end of this run (documenso/starten.sh in Devon).
+# Uses no secrets except the GITHUB_TOKEN GitHub gives every run. Actions are pinned to full commit hashes.
+name: Devon image
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Image tag, e.g. v2.22.0-devon.1 (upstream version + "-devon." + counter)'
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: devon-image
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build and push linux/amd64
+    if: github.repository == 'Devon-Luxury/documenso'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      packages: write
+      id-token: write # build provenance (attestation)
+      attestations: write
+    env:
+      IMAGE: ghcr.io/devon-luxury/documenso
+    steps:
+      - name: Check tag
+        env:
+          TAG: ${{ inputs.tag }}
+        run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-devon\.[0-9]+$ ]] || { echo "Tag must look like v2.22.0-devon.1"; exit 1; }
+
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3.12.0
+
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@10e90e3645eae34f1e60eeb005ba3a3d33f178e8 # v6.19.2
+        with:
+          context: .
+          file: ./docker/Dockerfile
+          platforms: linux/amd64
+          push: true
+          # No telemetry build arguments: the Devon image sends nothing to Documenso.
+          tags: |
+            ${{ env.IMAGE }}:${{ inputs.tag }}
+            ${{ env.IMAGE }}:sha-${{ github.sha }}
+          labels: |
+            org.opencontainers.image.title=Documenso (Devon build)
+            org.opencontainers.image.description=Documenso Community Edition with Devon's changes (German formal texts, inline completion in embeds, localised certificate pages)
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.version=${{ inputs.tag }}
+            org.opencontainers.image.licenses=AGPL-3.0-only
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2.4.0
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+
+      - name: Digest for documenso/starten.sh
+        env:
+          TAG: ${{ inputs.tag }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          echo "ABBILD_APP=${IMAGE}:${TAG}@${DIGEST}" | tee -a "$GITHUB_STEP_SUMMARY"
