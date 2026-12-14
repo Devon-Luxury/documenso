@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { isTemplateRecipientEmailPlaceholder } from '@documenso/lib/constants/template';
 import {
   ZRecipientAccessAuthSchema,
@@ -174,6 +175,11 @@ export const ZCompleteDocumentWithTokenMutationSchema = z.object({
       name: z.string().max(255).optional(),
     })
     .optional(),
+  /**
+   * Consent text the signer ticked in an embed before completing (`completionConsent`). Stored with the
+   * completion event of the audit log.
+   */
+  completionConsent: z.string().trim().min(1).max(300).optional(),
 });
 
 export type TCompleteDocumentWithTokenMutationSchema = z.infer<typeof ZCompleteDocumentWithTokenMutationSchema>;

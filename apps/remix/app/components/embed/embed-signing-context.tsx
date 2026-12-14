@@ -1,5 +1,5 @@
 // Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
-import { createContext, useContext } from 'react';
+import { createContext, useContext, useState } from 'react';
 
 export type EmbedSigningContextValue = {
   isEmbed: true;
@@ -10,6 +10,14 @@ export type EmbedSigningContextValue = {
   hidePoweredBy: boolean;
   skipCompletionDialog: boolean;
   completionNotice?: string;
+  /** Consent text shown as a checkbox when completing inline (see `completionConsent` in the embed options). */
+  completionConsent?: string;
+  /** Whether the signer ticked the consent checkbox. */
+  completionConsentGiven: boolean;
+  setCompletionConsentGiven: (given: boolean) => void;
+  /** Whether the "Sign" button completes inline right now (no dialog). Set by the complete dialog. */
+  isCompletingInline: boolean;
+  setIsCompletingInline: (inline: boolean) => void;
   onDocumentCompleted: (data: { token: string; documentId: number; envelopeId: string; recipientId: number }) => void;
   onDocumentError: () => void;
   onDocumentRejected: (data: {
@@ -49,6 +57,7 @@ export type EmbedSigningProviderProps = {
   hidePoweredBy?: boolean;
   skipCompletionDialog?: boolean;
   completionNotice?: string;
+  completionConsent?: string;
   onDocumentCompleted: (data: { token: string; documentId: number; envelopeId: string; recipientId: number }) => void;
   onDocumentError: () => void;
   onDocumentRejected: (data: {
@@ -73,6 +82,7 @@ export const EmbedSigningProvider = ({
   hidePoweredBy = false,
   skipCompletionDialog = false,
   completionNotice,
+  completionConsent,
   onDocumentCompleted,
   onDocumentError,
   onDocumentRejected,
@@ -82,6 +92,9 @@ export const EmbedSigningProvider = ({
   onSignatureChanged,
   children,
 }: EmbedSigningProviderProps) => {
+  const [completionConsentGiven, setCompletionConsentGiven] = useState(false);
+  const [isCompletingInline, setIsCompletingInline] = useState(false);
+
   return (
     <EmbedSigningContext.Provider
       value={{
@@ -93,6 +106,11 @@ export const EmbedSigningProvider = ({
         hidePoweredBy,
         skipCompletionDialog,
         completionNotice,
+        completionConsent: skipCompletionDialog ? completionConsent : undefined,
+        completionConsentGiven,
+        setCompletionConsentGiven,
+        isCompletingInline,
+        setIsCompletingInline,
         onDocumentCompleted,
         onDocumentError,
         onDocumentRejected,

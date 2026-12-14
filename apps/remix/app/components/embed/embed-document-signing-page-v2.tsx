@@ -50,6 +50,7 @@ export const EmbedSignDocumentV2ClientPage = ({
   const [allowDownloadPDF, setAllowDownloadPDF] = useState(true);
   const [skipCompletionDialog, setSkipCompletionDialog] = useState(false);
   const [completionNotice, setCompletionNotice] = useState<string | undefined>(undefined);
+  const [completionConsent, setCompletionConsent] = useState<string | undefined>(undefined);
   const [isNameLocked, setIsNameLocked] = useState(false);
   const [isEmailLocked, setIsEmailLocked] = useState(envelope.type === EnvelopeType.DOCUMENT && !!email);
 
@@ -175,6 +176,7 @@ export const EmbedSignDocumentV2ClientPage = ({
       setAllowDownloadPDF(data.allowDownloadPDF);
       setSkipCompletionDialog(data.skipCompletionDialog);
       setCompletionNotice(data.completionNotice);
+      setCompletionConsent(data.completionConsent);
 
       if (data.darkModeDisabled) {
         document.documentElement.classList.add('dark-mode-disabled');
@@ -279,6 +281,7 @@ export const EmbedSignDocumentV2ClientPage = ({
       allowDownloadPDF={allowDownloadPDF}
       skipCompletionDialog={skipCompletionDialog}
       completionNotice={completionNotice}
+      completionConsent={completionConsent}
       onDocumentCompleted={onDocumentCompleted}
       onDocumentError={onDocumentError}
       onDocumentRejected={onDocumentRejected}

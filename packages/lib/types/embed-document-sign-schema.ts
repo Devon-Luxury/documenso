@@ -34,4 +34,15 @@ export const ZSignDocumentEmbedDataSchema = ZBaseEmbedDataSchema.extend({
     .max(500)
     .optional()
     .transform((value) => value?.trim() || undefined),
+  /**
+   * Optional plain-text consent shown as a checkbox above the button when `skipCompletionDialog` is set.
+   *
+   * The "Sign" button stays disabled until the checkbox is ticked ("Next field" stays usable while fields are open).
+   * The text is stored with the completion event of the audit log. Ignored whenever the confirmation dialog is shown.
+   */
+  completionConsent: z
+    .string()
+    .max(300)
+    .optional()
+    .transform((value) => value?.trim() || undefined),
 });

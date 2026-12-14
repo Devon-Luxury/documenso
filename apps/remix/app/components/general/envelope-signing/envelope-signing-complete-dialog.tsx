@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { useAnalytics } from '@documenso/lib/client-only/hooks/use-analytics';
 import type { EmbedPopupAuthCscOptions } from '@documenso/lib/client-only/hooks/use-embed-popup-auth';
 import { openPopupWindow, useEmbedPopupAuth } from '@documenso/lib/client-only/hooks/use-embed-popup-auth';
@@ -47,7 +48,8 @@ export const EnvelopeSignerCompleteDialog = () => {
 
   const { currentEnvelopeItem, setCurrentEnvelopeItem } = useCurrentEnvelopeRender();
 
-  const { onDocumentCompleted, onDocumentError } = useEmbedSigningContext() || {};
+  const { onDocumentCompleted, onDocumentError, completionConsent, completionConsentGiven, isCompletingInline } =
+    useEmbedSigningContext() || {};
 
   const isFramed = useIsFramed();
 
@@ -215,6 +217,8 @@ export const EnvelopeSignerCompleteDialog = () => {
         accessAuthOptions,
         recipientOverride: recipientDetails,
         ...(nextSigner?.email && nextSigner?.name ? { nextSigner } : {}),
+        // Embeds with `completionConsent`: record the ticked consent with the completion event of the audit log.
+        ...(completionConsent && completionConsentGiven && isCompletingInline ? { completionConsent } : {}),
       });
 
       // TSP envelopes can't be completed via the SES path; the mutation returns

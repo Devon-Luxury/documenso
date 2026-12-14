@@ -109,7 +109,14 @@ export const DocumentSigningCompleteDialog = ({
 
   const { derivedRecipientAccessAuth } = useRequiredDocumentSigningAuthContext();
 
-  const { isNameLocked, isEmailLocked, skipCompletionDialog = false } = useEmbedSigningContext() || {};
+  const {
+    isNameLocked,
+    isEmailLocked,
+    skipCompletionDialog = false,
+    completionConsent,
+    completionConsentGiven = false,
+    setIsCompletingInline,
+  } = useEmbedSigningContext() || {};
 
   const canDictateNextSigner = allowDictateNextSigner && Boolean(defaultNextSigner);
 
@@ -227,6 +234,14 @@ export const DocumentSigningCompleteDialog = ({
     }
   }, [skipCompletionDialog, children]);
 
+  // Tell the completion notice whether the consent checkbox applies (only while completing inline).
+  useEffect(() => {
+    setIsCompletingInline?.(canCompleteInline);
+  }, [canCompleteInline, setIsCompletingInline]);
+
+  // With `completionConsent`, "Sign" stays disabled until the checkbox is ticked. "Next field" stays usable.
+  const isConsentMissing = Boolean(completionConsent) && !completionConsentGiven;
+
   const onTwoFactorFormSubmit = (validatedAuthOptions: TRecipientAccessAuth) => {
     form.setValue('accessAuthOptions', validatedAuthOptions);
 
@@ -244,12 +259,12 @@ export const DocumentSigningCompleteDialog = ({
         type="button"
         size={buttonSize}
         loading={isSubmitting || form.formState.isSubmitting}
-        disabled={disabled || form.formState.isSubmitting}
+        disabled={disabled || form.formState.isSubmitting || (isComplete && isConsentMissing)}
         data-testid="document-signing-complete-inline"
         onClick={async () => {
           await fieldsValidated();
 
-          if (!isComplete) {
+          if (!isComplete || isConsentMissing) {
             return;
           }
 

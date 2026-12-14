@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { prepareCscRecipientSigning } from '@documenso/ee/server-only/signing/csc/prepare-recipient-signing';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { completeDocumentWithToken } from '@documenso/lib/server-only/document/complete-document-with-token';
@@ -592,7 +593,7 @@ export const recipientRouter = router({
     .output(ZCompleteDocumentWithTokenResponseSchema)
     .mutation(async ({ input, ctx }) => {
       try {
-        const { token, documentId, accessAuthOptions, nextSigner, recipientOverride } = input;
+        const { token, documentId, accessAuthOptions, nextSigner, recipientOverride, completionConsent } = input;
 
         ctx.logger.info({
           input: {
@@ -642,6 +643,7 @@ export const recipientRouter = router({
           accessAuthOptions,
           nextSigner,
           recipientOverride,
+          completionConsent,
           userId: ctx.user?.id,
           requestMetadata: ctx.metadata.requestMetadata,
         });

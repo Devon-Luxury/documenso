@@ -18,6 +18,7 @@ import { RECIPIENT_ROLES_DESCRIPTION } from '../../constants/recipient-roles';
 import type { TDocumentAuditLog } from '../../types/document-audit-logs';
 import { DOCUMENT_AUDIT_LOG_TYPE } from '../../types/document-audit-logs';
 import { formatDocumentAuditLogAction } from '../../utils/document-audit-logs';
+import { formatCompletionConsent } from './format-completion-consent';
 import { formatAuditLogEntryDateTime, formatAuditLogTypeLabel, formatPdfDateTime } from './format-pdf-date-time';
 import { ensureFontLibrary } from './helpers';
 
@@ -416,6 +417,22 @@ const renderRow = (options: RenderRowOptions) => {
   });
 
   bottomSection.add(userAgentLabel);
+
+  // Row 3 (Devon): consent checkbox ticked before completing in an embed (`completionConsent`).
+  const completionConsent = formatCompletionConsent(i18n, auditLog);
+
+  if (completionConsent) {
+    bottomSection.add(
+      renderVerticalLabelAndText({
+        label: completionConsent.label,
+        text: completionConsent.text,
+        align: 'left',
+        width: width - paddingWithinCard * 2,
+        y: bottomSection.getClientRect().height + 16,
+      }),
+    );
+  }
+
   rowGroup.add(bottomSection);
 
   const cardRect = new Konva.Rect({

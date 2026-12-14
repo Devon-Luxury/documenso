@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { DEFAULT_DOCUMENT_DATE_FORMAT } from '@documenso/lib/constants/date-formats';
 import { DEFAULT_DOCUMENT_TIME_ZONE } from '@documenso/lib/constants/time-zones';
 import { DOCUMENT_AUDIT_LOG_TYPE, RECIPIENT_DIFF_TYPE } from '@documenso/lib/types/document-audit-logs';
@@ -51,6 +52,11 @@ export type CompleteDocumentWithTokenOptions = {
     email?: string;
     name?: string;
   };
+  /**
+   * Consent text the signer ticked in an embed before completing (`completionConsent`).
+   * Stored with the DOCUMENT_RECIPIENT_COMPLETED audit log event.
+   */
+  completionConsent?: string;
 };
 
 export const completeDocumentWithToken = async ({
@@ -61,6 +67,7 @@ export const completeDocumentWithToken = async ({
   requestMetadata,
   nextSigner: dictatedNextSigner,
   recipientOverride,
+  completionConsent,
 }: CompleteDocumentWithTokenOptions) => {
   const envelope = await prisma.envelope.findFirst({
     where: {
@@ -399,6 +406,7 @@ export const completeDocumentWithToken = async ({
           recipientId: recipient.id,
           recipientRole: recipient.role,
           actionAuth: authOptions.derivedRecipientActionAuth,
+          ...(completionConsent ? { completionConsent } : {}),
         },
       }),
     });

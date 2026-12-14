@@ -16408,3 +16408,11 @@ msgstr "Code der Zwei-Faktor-Prüfung bestätigt"
 #: packages/lib/server-only/pdf/format-pdf-date-time.ts
 msgid "Two-factor code rejected"
 msgstr "Code der Zwei-Faktor-Prüfung abgelehnt"
+
+#: packages/lib/server-only/pdf/format-completion-consent.ts
+msgid "Confirmation"
+msgstr "Bestätigung"
+
+#: packages/lib/server-only/pdf/format-completion-consent.ts
+msgid "Checkbox ticked before signing: \"{consentText}\""
+msgstr "Vor dem Unterschreiben angekreuzt: „{consentText}“"

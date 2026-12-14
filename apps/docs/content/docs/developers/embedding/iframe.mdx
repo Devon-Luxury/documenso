@@ -51,6 +51,7 @@ Documenso expects the fragment to be **base64** of:
 | `allowDownloadPDF` | `boolean` | Show the "Download PDF" action. Defaults to `true`. This only hides the button; it does not prevent a recipient from downloading the document. |
 | `skipCompletionDialog` | `boolean` | Complete directly from the "Sign" button instead of opening the confirmation dialog. The signature disclosure is shown next to the fields instead. Ignored when the dialog has to collect something (2FA, next signer, missing name or email). Defaults to `false`. Signing pages only. |
 | `completionNotice` | `string` | Plain-text notice (max. 500 characters) shown above the signature disclosure when `skipCompletionDialog` is set. Signing pages only. |
+| `completionConsent` | `string` | Plain-text consent (max. 300 characters) shown as a checkbox above the button when `skipCompletionDialog` is set. "Sign" stays disabled until it is ticked; "Next field" stays usable while fields are open. The ticked text is stored with the completion event of the audit log. Ignored whenever the confirmation dialog is shown. Signing pages only. |
 | `css` | `string` | Inject custom CSS into the embed. |
 | `cssVars` | `object` | Override embed CSS variables (see the CSS Variables page). |
 

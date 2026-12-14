@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 /////////////////////////////////////////////////////////////////////////////////////////////
 //
 // Be aware that any changes to this file may require migrations since we are storing JSON
@@ -581,6 +582,11 @@ export const ZDocumentAuditLogEventDocumentRecipientCompleteSchema = z.object({
 
       return Array.isArray(unknownValue) ? unknownValue : [unknownValue];
     }, z.array(ZRecipientActionAuthTypesSchema)),
+    /**
+     * Consent text the signer ticked in an embed before completing (`completionConsent` embed option).
+     * Optional: older entries and completions without the checkbox do not have it.
+     */
+    completionConsent: z.string().optional(),
   }),
 });
 
