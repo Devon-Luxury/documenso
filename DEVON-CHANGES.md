@@ -13,3 +13,5 @@ touched or switched on. Every changed file says so in its first lines; the full 
 | German texts | `packages/lib/translations/de/web.po` | Formal address ("Sie") instead of "du" throughout; missing German texts on the signing pages added; German names for audit log events; shorter German signature disclosure ("Mit Ihrer elektronischen Unterschrift unterzeichnen Sie dieses Dokument rechtsverbindlich.") and link text; German texts for the consent line of the audit log. |
 | Build | `.github/workflows/devon-image.yml` (new) | Builds the image and stores it at `ghcr.io/devon-luxury/documenso`, by hand only. |
 | Documents | `README.devon.md`, `DEVON-CHANGES.md` (new) | This list, how to build, licence. |
+
+Documenso's scheduled workflows are removed in this build.

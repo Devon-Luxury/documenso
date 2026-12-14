@@ -13,6 +13,7 @@ AGPL-3.0), Grundlage Version v2.22.0.
   Kästchen steht im Prüfprotokoll. In der Einbettung entfällt der Link auf die Seite zur elektronischen Unterschrift.
 - Zusatzseiten (Zertifikat, Prüfprotokoll) bei deutschen Dokumenten mit deutschem Datum, 24-Stunden-Zeit, Zeitzone des
   Dokuments und deutschen Ereignisnamen. Andere Sprachen bleiben unverändert.
+- Die zeitgesteuerten Abläufe von Documenso sind in dieser Fassung entfernt.
 
 **Lizenz:** GNU Affero General Public License v3.0 ([LICENSE](LICENSE)), wie Documenso. Den Ordner `packages/ee` (eigene Lizenz)
 haben wir nicht verändert und nutzen ihn nicht. „Documenso“ ist eine Marke der Documenso, Inc.; diese Fassung ist kein
@@ -40,6 +41,7 @@ v2.22.0.
   recorded in the audit log. In embeds, the link to the signature disclosure page is left out.
 - Certificate and audit log pages of German documents use German dates, 24-hour time, the document's time zone and German
   event names. Other languages are unchanged.
+- Documenso's scheduled workflows are removed in this build.
 
 **Licence:** GNU Affero General Public License v3.0 ([LICENSE](LICENSE)), like Documenso. We have not changed and do not use
 `packages/ee` (separate licence). "Documenso" is a trademark of Documenso, Inc.; this build is not offered by Documenso.
