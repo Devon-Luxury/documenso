@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { useAnalytics } from '@documenso/lib/client-only/hooks/use-analytics';
 import { AppError, AppErrorCode } from '@documenso/lib/errors/app-error';
 import { type TRecipientAccessAuth, ZDocumentAccessAuthSchema } from '@documenso/lib/types/document-auth';
@@ -21,7 +22,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import type { Field, Recipient } from '@prisma/client';
 import { RecipientRole } from '@prisma/client';
 import type { ReactNode } from 'react';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { match } from 'ts-pattern';
 import { z } from 'zod';
@@ -108,7 +109,7 @@ export const DocumentSigningCompleteDialog = ({
 
   const { derivedRecipientAccessAuth } = useRequiredDocumentSigningAuthContext();
 
-  const { isNameLocked, isEmailLocked } = useEmbedSigningContext() || {};
+  const { isNameLocked, isEmailLocked, skipCompletionDialog = false } = useEmbedSigningContext() || {};
 
   const canDictateNextSigner = allowDictateNextSigner && Boolean(defaultNextSigner);
 
@@ -211,6 +212,21 @@ export const DocumentSigningCompleteDialog = ({
     }
   };
 
+  // Embeds can ask to complete straight from the button (`skipCompletionDialog`). This only applies when the
+  // dialog would not collect anything: no 2FA, no next signer to dictate, no missing name or email and no
+  // extra step passed in as children (e.g. cloud signatures). The signature disclosure is then shown next to
+  // the fields instead (`DocumentSigningCompletionNotice`), so the signer still sees it before signing.
+  const needsRecipientForm = Boolean(recipientPayload && !recipientPayload.email);
+  const canCompleteInline =
+    skipCompletionDialog && !completionRequires2FA && !canDictateNextSigner && !needsRecipientForm && !children;
+
+  // If an extra step appears while completing inline (children passed in), fall back to the dialog and open it.
+  useEffect(() => {
+    if (skipCompletionDialog && children) {
+      setShowDialog(true);
+    }
+  }, [skipCompletionDialog, children]);
+
   const onTwoFactorFormSubmit = (validatedAuthOptions: TRecipientAccessAuth) => {
     form.setValue('accessAuthOptions', validatedAuthOptions);
 
@@ -220,6 +236,37 @@ export const DocumentSigningCompleteDialog = ({
     // Now trigger the form submission with auth options
     void form.handleSubmit(onFormSubmit)();
   };
+
+  if (canCompleteInline) {
+    return (
+      <Button
+        className="w-full"
+        type="button"
+        size={buttonSize}
+        loading={isSubmitting || form.formState.isSubmitting}
+        disabled={disabled || form.formState.isSubmitting}
+        data-testid="document-signing-complete-inline"
+        onClick={async () => {
+          await fieldsValidated();
+
+          if (!isComplete) {
+            return;
+          }
+
+          await form.handleSubmit(onFormSubmit)();
+        }}
+      >
+        {match({ isComplete, role: recipient.role })
+          .with({ isComplete: false }, () => <Trans>Next Field</Trans>)
+          .with({ role: RecipientRole.VIEWER }, () => <Trans>Mark as Viewed</Trans>)
+          .with({ role: RecipientRole.SIGNER }, () => <Trans>Sign</Trans>)
+          .with({ role: RecipientRole.APPROVER }, () => <Trans>Approve</Trans>)
+          .with({ role: RecipientRole.CC }, () => <Trans>Mark as Viewed</Trans>)
+          .with({ role: RecipientRole.ASSISTANT }, () => <Trans>Complete</Trans>)
+          .exhaustive()}
+      </Button>
+    );
+  }
 
   return (
     <Dialog open={showDialog} onOpenChange={handleOpenChange}>

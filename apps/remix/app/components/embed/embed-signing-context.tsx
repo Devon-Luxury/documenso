@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { createContext, useContext } from 'react';
 
 export type EmbedSigningContextValue = {
@@ -7,6 +8,8 @@ export type EmbedSigningContextValue = {
   isNameLocked: boolean;
   isEmailLocked: boolean;
   hidePoweredBy: boolean;
+  skipCompletionDialog: boolean;
+  completionNotice?: string;
   onDocumentCompleted: (data: { token: string; documentId: number; envelopeId: string; recipientId: number }) => void;
   onDocumentError: () => void;
   onDocumentRejected: (data: {
@@ -44,6 +47,8 @@ export type EmbedSigningProviderProps = {
   isNameLocked?: boolean;
   isEmailLocked?: boolean;
   hidePoweredBy?: boolean;
+  skipCompletionDialog?: boolean;
+  completionNotice?: string;
   onDocumentCompleted: (data: { token: string; documentId: number; envelopeId: string; recipientId: number }) => void;
   onDocumentError: () => void;
   onDocumentRejected: (data: {
@@ -66,6 +71,8 @@ export const EmbedSigningProvider = ({
   isNameLocked = false,
   isEmailLocked = true,
   hidePoweredBy = false,
+  skipCompletionDialog = false,
+  completionNotice,
   onDocumentCompleted,
   onDocumentError,
   onDocumentRejected,
@@ -84,6 +91,8 @@ export const EmbedSigningProvider = ({
         isNameLocked,
         isEmailLocked,
         hidePoweredBy,
+        skipCompletionDialog,
+        completionNotice,
         onDocumentCompleted,
         onDocumentError,
         onDocumentRejected,

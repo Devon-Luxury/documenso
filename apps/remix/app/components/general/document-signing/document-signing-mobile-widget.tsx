@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { Button } from '@documenso/ui/primitives/button';
 
 import { Plural, Trans } from '@lingui/react/macro';
@@ -12,6 +13,7 @@ import { useEmbedSigningContext } from '~/components/embed/embed-signing-context
 import { BrandingLogo } from '../branding-logo';
 import EnvelopeSignerForm from '../envelope-signing/envelope-signer-form';
 import { EnvelopeSignerCompleteDialog } from '../envelope-signing/envelope-signing-complete-dialog';
+import { DocumentSigningCompletionNotice } from './document-signing-completion-notice';
 import { useRequiredEnvelopeSigningContext } from './envelope-signing-provider';
 
 export const DocumentSigningMobileWidget = () => {
@@ -103,6 +105,9 @@ export const DocumentSigningMobileWidget = () => {
               </div>
             </div>
           )}
+
+          {/* Notice and disclosure for embeds that complete without the dialog, once all fields are done */}
+          {recipientFieldsRemaining.length === 0 && <DocumentSigningCompletionNotice className="px-4 pb-4" />}
 
           {/* Expandable Content */}
           {isExpanded && (

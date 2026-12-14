@@ -1,3 +1,4 @@
+// Modified by Devon Luxury on 2026-12-14 (see DEVON-CHANGES.md). Licensed under AGPL-3.0 like the rest of this file.
 import { useAnalytics } from '@documenso/lib/client-only/hooks/use-analytics';
 import { APP_I18N_OPTIONS } from '@documenso/lib/constants/i18n';
 import { ZSignDocumentEmbedDataSchema } from '@documenso/lib/types/embed-document-sign-schema';
@@ -47,6 +48,8 @@ export const EmbedSignDocumentV2ClientPage = ({
   const [hasFinishedInit, setHasFinishedInit] = useState(false);
   const [allowDocumentRejection, setAllowDocumentRejection] = useState(false);
   const [allowDownloadPDF, setAllowDownloadPDF] = useState(true);
+  const [skipCompletionDialog, setSkipCompletionDialog] = useState(false);
+  const [completionNotice, setCompletionNotice] = useState<string | undefined>(undefined);
   const [isNameLocked, setIsNameLocked] = useState(false);
   const [isEmailLocked, setIsEmailLocked] = useState(envelope.type === EnvelopeType.DOCUMENT && !!email);
 
@@ -170,6 +173,8 @@ export const EmbedSignDocumentV2ClientPage = ({
 
       setAllowDocumentRejection(!!data.allowDocumentRejection);
       setAllowDownloadPDF(data.allowDownloadPDF);
+      setSkipCompletionDialog(data.skipCompletionDialog);
+      setCompletionNotice(data.completionNotice);
 
       if (data.darkModeDisabled) {
         document.documentElement.classList.add('dark-mode-disabled');
@@ -272,6 +277,8 @@ export const EmbedSignDocumentV2ClientPage = ({
       hidePoweredBy={hidePoweredBy}
       allowDocumentRejection={allowDocumentRejection}
       allowDownloadPDF={allowDownloadPDF}
+      skipCompletionDialog={skipCompletionDialog}
+      completionNotice={completionNotice}
       onDocumentCompleted={onDocumentCompleted}
       onDocumentError={onDocumentError}
       onDocumentRejected={onDocumentRejected}

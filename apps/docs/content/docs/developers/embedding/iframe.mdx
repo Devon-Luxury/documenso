@@ -49,6 +49,8 @@ Documenso expects the fragment to be **base64** of:
 | `darkModeDisabled` | `boolean` | Disable dark mode behavior. |
 | `allowDocumentRejection` | `boolean` | Allow or disallow document rejection. |
 | `allowDownloadPDF` | `boolean` | Show the "Download PDF" action. Defaults to `true`. This only hides the button; it does not prevent a recipient from downloading the document. |
+| `skipCompletionDialog` | `boolean` | Complete directly from the "Sign" button instead of opening the confirmation dialog. The signature disclosure is shown next to the fields instead. Ignored when the dialog has to collect something (2FA, next signer, missing name or email). Defaults to `false`. Signing pages only. |
+| `completionNotice` | `string` | Plain-text notice (max. 500 characters) shown above the signature disclosure when `skipCompletionDialog` is set. Signing pages only. |
 | `css` | `string` | Inject custom CSS into the embed. |
 | `cssVars` | `object` | Override embed CSS variables (see the CSS Variables page). |
 
