@@ -75,7 +75,7 @@ msgstr "(Zeile {0})"
 #: apps/remix/app/components/general/document-signing/document-signing-form.tsx
 #: apps/remix/app/components/general/envelope-signing/envelope-signer-form.tsx
 msgid "(You)"
-msgstr "(Du)"
+msgstr "(Sie)"
 
 #. placeholder {0}: Math.abs(charactersRemaining)
 #: apps/remix/app/components/general/document-signing/document-signing-text-field.tsx
@@ -259,12 +259,12 @@ msgstr "{0, plural, one {Empfänger hinzugefügt} other {Empfänger hinzugefügt
 #. placeholder {0}: envelopeIds.length
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "{0, plural, one {Select a folder to move the selected document to.} other {Select a folder to move the # selected documents to.}}"
-msgstr "{0, plural, one {Wähle einen Ordner aus, in den das ausgewählte Dokument verschoben werden soll.} other {Wähle einen Ordner aus, in den die # ausgewählten Dokumente verschoben werden sollen.}}"
+msgstr "{0, plural, one {Wählen Sie einen Ordner, in den das ausgewählte Dokument verschoben werden soll.} other {Wählen Sie einen Ordner, in den die # ausgewählten Dokumente verschoben werden sollen.}}"
 
 #. placeholder {0}: envelopeIds.length
 #: apps/remix/app/components/dialogs/envelopes-bulk-move-dialog.tsx
 msgid "{0, plural, one {Select a folder to move the selected template to.} other {Select a folder to move the # selected templates to.}}"
-msgstr "{0, plural, one {Wähle einen Ordner aus, in den die ausgewählte Vorlage verschoben werden soll.} other {Wähle einen Ordner aus, in den die # ausgewählten Vorlagen verschoben werden sollen.}}"
+msgstr "{0, plural, one {Wählen Sie einen Ordner, in den die ausgewählte Vorlage verschoben werden soll.} other {Wählen Sie einen Ordner, in den die # ausgewählten Vorlagen verschoben werden sollen.}}"
 
 #. placeholder {0}: envelopes.length
 #: apps/remix/app/components/dialogs/envelopes-bulk-download-dialog.tsx
@@ -274,7 +274,7 @@ msgstr ""
 #. placeholder {0}: pendingRecipients.length
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id._index.tsx
 msgid "{0, plural, one {Waiting on 1 recipient} other {Waiting on # recipients}}"
-msgstr "{0, plural, one {Warte auf 1 Empfänger} other {Warte auf # Empfänger}}"
+msgstr "{0, plural, one {Warten auf 1 Empfänger} other {Warten auf # Empfänger}}"
 
 #. placeholder {0}: detectedFields.length
 #: apps/remix/app/components/dialogs/ai-field-detection-dialog.tsx
@@ -294,12 +294,12 @@ msgstr "{0, plural, one {Sie sind dabei, das ausgewählte Dokument zu stornieren
 #. placeholder {0}: envelopeIds.length
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
 msgid "{0, plural, one {You are about to delete the selected document.} other {You are about to delete # documents.}}"
-msgstr "{0, plural, one {Du bist dabei, das ausgewählte Dokument zu löschen.} other {Du bist dabei, # Dokumente zu löschen.}}"
+msgstr "{0, plural, one {Sie sind dabei, das ausgewählte Dokument zu löschen.} other {Sie sind dabei, # Dokumente zu löschen.}}"
 
 #. placeholder {0}: envelopeIds.length
 #: apps/remix/app/components/dialogs/envelopes-bulk-delete-dialog.tsx
 msgid "{0, plural, one {You are about to delete the selected template.} other {You are about to delete # templates.}}"
-msgstr "{0, plural, one {Du bist dabei, die ausgewählte Vorlage zu löschen.} other {Du bist dabei, # Vorlagen zu löschen.}}"
+msgstr "{0, plural, one {Sie sind dabei, die ausgewählte Vorlage zu löschen.} other {Sie sind dabei, # Vorlagen zu löschen.}}"
 
 #. placeholder {0}: _(FRIENDLY_FIELD_TYPE[fieldType as FieldType])
 #: apps/remix/app/components/general/document-signing/document-signing-auto-sign.tsx
@@ -339,7 +339,7 @@ msgstr ""
 #. placeholder {0}: team.name
 #: packages/lib/jobs/definitions/emails/send-signing-email.handler.ts
 msgid "{0} invited you to {recipientActionVerb} a document"
-msgstr "{0} hat dich eingeladen, ein Dokument zu {recipientActionVerb}"
+msgstr "{0} hat Sie eingeladen, ein Dokument zu {recipientActionVerb}"
 
 #. placeholder {0}: remaining.documents
 #. placeholder {1}: quota.documents
@@ -425,7 +425,7 @@ msgstr "{inviterName} <0>({inviterEmail})</0>"
 
 #: packages/email/templates/document-cancel.tsx
 msgid "{inviterName} has cancelled the document {documentName}, you don't need to sign it anymore."
-msgstr "{inviterName} hat das Dokument {documentName} storniert, du musst es nicht mehr unterzeichnen."
+msgstr "{inviterName} hat das Dokument {documentName} storniert. Sie müssen es nicht mehr unterzeichnen."
 
 #: packages/email/template-components/template-document-cancel.tsx
 msgid "{inviterName} has cancelled the document<0/>\"{documentName}\""
@@ -434,11 +434,11 @@ msgstr "{inviterName} hat das Dokument<0/>\"{documentName}\" storniert"
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-invite.tsx
 msgid "{inviterName} has invited you to {0}<0/>\"{documentName}\""
-msgstr "{inviterName} hat dich eingeladen, zu {0}<0/>\"{documentName}\""
+msgstr "{inviterName} hat Sie eingeladen, zu {0}<0/>\"{documentName}\""
 
 #: packages/email/templates/document-invite.tsx
 msgid "{inviterName} has invited you to {action} {documentName}"
-msgstr "{inviterName} hat dich eingeladen, zu {action} {documentName}"
+msgstr "{inviterName} hat Sie eingeladen, zu {action} {documentName}"
 
 #: packages/email/templates/document-invite.tsx
 msgid "{inviterName} has invited you to {action} the document \"{documentName}\"."
@@ -446,11 +446,11 @@ msgstr "{inviterName} hat Sie eingeladen, das Dokument \"{documentName}\" zu {ac
 
 #: packages/email/templates/recipient-removed-from-document.tsx
 msgid "{inviterName} has removed you from the document {documentName}."
-msgstr "{inviterName} hat dich aus dem Dokument {documentName} entfernt."
+msgstr "{inviterName} hat Sie aus dem Dokument {documentName} entfernt."
 
 #: packages/email/templates/recipient-removed-from-document.tsx
 msgid "{inviterName} has removed you from the document<0/>\"{documentName}\""
-msgstr "{inviterName} hat dich aus dem Dokument<0/>\"{documentName}\" entfernt"
+msgstr "{inviterName} hat Sie aus dem Dokument<0/>\"{documentName}\" entfernt"
 
 #. placeholder {0}: envelope.team.name
 #. placeholder {0}: team.name
@@ -463,7 +463,7 @@ msgstr "{inviterName} im Auftrag von \"{0}\" hat Sie eingeladen, das Dokument \"
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-invite.tsx
 msgid "{inviterName} on behalf of \"{teamName}\" has invited you to {0}<0/>\"{documentName}\""
-msgstr "{inviterName} im Namen von \"{teamName}\" hat dich eingeladen, zu {0}<0/>\"{documentName}\""
+msgstr "{inviterName} hat Sie im Namen von \"{teamName}\" eingeladen, zu {0}<0/>\"{documentName}\""
 
 #: packages/email/templates/document-invite.tsx
 msgid "{inviterName} on behalf of \"{teamName}\" has invited you to {action} {documentName}"
@@ -558,7 +558,7 @@ msgstr "{subscriptionClaimCount, plural, one {# Abonnementsanforderung} other {#
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-invite.tsx
 msgid "{teamName} has invited you to {0}<0/>\"{documentName}\""
-msgstr "{teamName} hat dich eingeladen, zu {0}<0/>\"{documentName}\""
+msgstr "{teamName} hat Sie eingeladen, zu {0}<0/>\"{documentName}\""
 
 #: packages/email/templates/document-invite.tsx
 msgid "{teamName} has invited you to {action} {documentName}"
@@ -656,7 +656,7 @@ msgstr "{user} hat einen Empfänger entfernt"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "{user} removed a recipient as an administrator"
-msgstr ""
+msgstr "{user} hat als Administrator einen Empfänger entfernt"
 
 #. placeholder {0}: data.envelopeItemTitle
 #: packages/lib/utils/document-audit-logs.ts
@@ -1067,7 +1067,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/send-confirmation-email.tsx
 msgid "A confirmation email has been sent, and it should arrive in your inbox shortly."
-msgstr "Eine Bestätigungs-E-Mail wurde gesendet, und sie sollte in Kürze in deinem Posteingang ankommen."
+msgstr "Eine Bestätigungs-E-Mail wurde gesendet. Sie sollte in Kürze in Ihrem Posteingang ankommen."
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "A device capable of accessing, opening, and reading documents"
@@ -1075,7 +1075,7 @@ msgstr "Ein Gerät, das in der Lage ist, Dokumente zuzugreifen, zu öffnen und z
 
 #: packages/lib/jobs/definitions/emails/send-signing-email.handler.ts
 msgid "A document was created by your direct template that requires you to {recipientActionVerb} it."
-msgstr "Ein Dokument wurde von deiner direkten Vorlage erstellt, das erfordert, dass du {recipientActionVerb}."
+msgstr "Über Ihre direkte Vorlage wurde ein Dokument erstellt, das Sie {recipientActionVerb} sollen."
 
 #: apps/remix/app/components/dialogs/template-use-dialog.tsx
 msgid "A draft document will be created"
@@ -1131,7 +1131,7 @@ msgstr "Ein neues Mitglied ist Ihrer Organisation {organisationName} beigetreten
 #: apps/remix/app/components/forms/forgot-password.tsx
 #: apps/remix/app/routes/_unauthenticated+/check-email.tsx
 msgid "A password reset email has been sent, if you have an account you should see it in your inbox shortly."
-msgstr "Eine E-Mail zum Zurücksetzen des Passworts wurde gesendet, wenn du ein Konto hast, solltest du sie in Kürze in deinem Posteingang sehen."
+msgstr "Eine E-Mail zum Zurücksetzen des Passworts wurde gesendet. Wenn Sie ein Konto haben, sollten Sie sie in Kürze in Ihrem Posteingang sehen."
 
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
 #: packages/lib/jobs/definitions/emails/send-admin-recipient-removed-emails.handler.ts
@@ -1174,7 +1174,7 @@ msgstr "Eine Anfrage zur Verwendung Ihrer E-Mail wurde von {0} auf Documenso ini
 #: apps/remix/app/components/dialogs/webhook-create-dialog.tsx
 #: apps/remix/app/components/dialogs/webhook-edit-dialog.tsx
 msgid "A secret that will be sent to your URL so you can verify that the request has been sent by Documenso."
-msgstr "Ein Geheimnis, das an deine URL gesendet wird, damit du überprüfen kannst, dass die Anfrage von Documenso gesendet wurde."
+msgstr "Ein Geheimnis, das an Ihre URL gesendet wird, damit Sie prüfen können, dass die Anfrage von Documenso gesendet wurde."
 
 #: apps/remix/app/routes/_unauthenticated+/articles.signature-disclosure.tsx
 msgid "A stable internet connection"
@@ -1183,11 +1183,11 @@ msgstr "Eine stabile Internetverbindung"
 #: packages/email/templates/team-delete.tsx
 #: packages/email/templates/team-delete.tsx
 msgid "A team you were a part of has been deleted"
-msgstr "Ein Team, dem du angehörtest, wurde gelöscht"
+msgstr "Ein Team, dem Sie angehörten, wurde gelöscht"
 
 #: apps/remix/app/components/forms/public-profile-form.tsx
 msgid "A unique URL to access your profile"
-msgstr "Eine eindeutige URL, um auf dein Profil zuzugreifen"
+msgstr "Eine eindeutige URL für den Zugriff auf Ihr Profil"
 
 #: apps/remix/app/routes/_authenticated+/admin+/organisations.$id.tsx
 msgid "A unique URL to identify the organisation"
@@ -1200,7 +1200,7 @@ msgstr "Eine eindeutige URL zur Identifizierung Ihrer Organisation"
 #: apps/remix/app/components/dialogs/team-create-dialog.tsx
 #: apps/remix/app/components/forms/team-update-form.tsx
 msgid "A unique URL to identify your team"
-msgstr "Eine eindeutige URL, um dein Team zu identifizieren"
+msgstr "Eine eindeutige URL, um Ihr Team zu identifizieren"
 
 #: apps/remix/app/components/embed/embed-direct-template-client-page.tsx
 msgid "A valid email is required"
@@ -1570,7 +1570,7 @@ msgstr "Empfänger hinzufügen"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
 msgid "Add recipients to your document"
-msgstr "Füge Empfänger zu deinem Dokument hinzu"
+msgstr "Fügen Sie Ihrem Dokument Empfänger hinzu"
 
 #: apps/remix/app/components/embed/authoring/configure-document-recipients.tsx
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-recipient-form.tsx
@@ -1819,7 +1819,7 @@ msgstr ""
 
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Already have an account? <0>Sign in instead</0>"
-msgstr "Hast du bereits ein Konto? <0>Stattdessen anmelden</0>"
+msgstr "Haben Sie bereits ein Konto? <0>Stattdessen anmelden</0>"
 
 #: apps/remix/app/components/tables/organisation-billing-invoices-table.tsx
 msgid "Amount"
@@ -1831,7 +1831,7 @@ msgstr ""
 
 #: packages/email/templates/document-super-delete.tsx
 msgid "An admin has deleted your document \"{documentName}\"."
-msgstr "Ein Administrator hat dein Dokument \"{documentName}\" gelöscht."
+msgstr "Ein Administrator hat Ihr Dokument \"{documentName}\" gelöscht."
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "An administrator has created a Documenso account for you."
@@ -2048,11 +2048,11 @@ msgstr "Ein Fehler ist aufgetreten, während die Unterschrift aktualisiert wurde
 
 #: apps/remix/app/routes/_authenticated+/admin+/users.$id.tsx
 msgid "An error occurred while updating your profile."
-msgstr "Ein Fehler ist aufgetreten, während dein Profil aktualisiert wurde."
+msgstr "Beim Aktualisieren Ihres Profils ist ein Fehler aufgetreten."
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "An error occurred while uploading your document."
-msgstr "Ein Fehler ist aufgetreten, während dein Dokument hochgeladen wurde."
+msgstr "Beim Hochladen Ihres Dokuments ist ein Fehler aufgetreten."
 
 #: apps/remix/app/components/forms/support-ticket-form.tsx
 msgid "An error occurred. Please try again later."
@@ -2308,7 +2308,7 @@ msgstr "Sind Sie sicher, dass Sie diese Organisation löschen möchten?"
 
 #: apps/remix/app/components/dialogs/team-delete-dialog.tsx
 msgid "Are you sure you wish to delete this team?"
-msgstr "Bist du dir sicher, dass du dieses Team löschen möchtest?"
+msgstr "Möchten Sie dieses Team wirklich löschen?"
 
 #: apps/remix/app/components/dialogs/envelope-cancel-dialog.tsx
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
@@ -2329,7 +2329,7 @@ msgstr "Bist du dir sicher, dass du dieses Team löschen möchtest?"
 #: apps/remix/app/components/general/teams/team-email-usage.tsx
 #: apps/remix/app/routes/_authenticated+/settings+/security.linked-accounts.tsx
 msgid "Are you sure?"
-msgstr "Bist du dir sicher?"
+msgstr "Möchten Sie fortfahren?"
 
 #: apps/remix/app/components/tables/organisation-groups-table.tsx
 msgid "Assigned Teams"
@@ -2417,12 +2417,12 @@ msgstr "Anhänge"
 
 #: apps/remix/app/routes/_authenticated+/admin+/documents.$id.tsx
 msgid "Attempts sealing the document again, useful for after a code change has occurred to resolve an erroneous document."
-msgstr "Versuche, das Dokument erneut zu versiegeln, nützlich nach einer Codeänderung, um ein fehlerhaftes Dokument zu beheben."
+msgstr "Versiegelt das Dokument erneut. Nützlich nach einer Codeänderung, um ein fehlerhaftes Dokument zu beheben."
 
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/audit-log.tsx
 #: packages/lib/server-only/pdf/render-audit-logs.ts
 msgid "Audit Log"
-msgstr "Audit-Protokoll"
+msgstr "Prüfprotokoll"
 
 #: apps/remix/app/components/tables/admin-document-logs-table.tsx
 msgid "Audit Log Details"
@@ -2469,7 +2469,7 @@ msgstr "Avatar aktualisiert"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.general.tsx
 msgid "Awaiting email confirmation"
-msgstr "Warte auf E-Mail-Bestätigung"
+msgstr "Warten auf E-Mail-Bestätigung"
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 #: apps/remix/app/components/dialogs/team-group-create-dialog.tsx
@@ -2526,7 +2526,7 @@ msgstr "Standard-Textfarbe."
 
 #: packages/email/template-components/template-confirmation-email.tsx
 msgid "Before you get started, please confirm your email address by clicking the button below:"
-msgstr "Bitte bestätige vor dem Start deine E-Mail-Adresse, indem du auf den Button unten klickst:"
+msgstr "Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse über die Schaltfläche unten:"
 
 #: apps/remix/app/components/general/org-menu-switcher.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.billing.tsx
@@ -3394,7 +3394,7 @@ msgstr "Fortsetzen"
 #: packages/email/template-components/template-document-invite.tsx
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Continue by approving the document."
-msgstr "Fahre fort, indem du das Dokument genehmigst."
+msgstr "Bitte genehmigen Sie das Dokument, um fortzufahren."
 
 #: packages/email/template-components/template-document-invite.tsx
 #: packages/email/template-components/template-document-reminder.tsx
@@ -3403,17 +3403,17 @@ msgstr "Fahren Sie fort, indem Sie das Dokument unterstützen."
 
 #: packages/email/template-components/template-document-completed.tsx
 msgid "Continue by downloading the document."
-msgstr "Fahre fort, indem du das Dokument herunterlädst."
+msgstr "Bitte laden Sie das Dokument herunter, um fortzufahren."
 
 #: packages/email/template-components/template-document-invite.tsx
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Continue by signing the document."
-msgstr "Fahre fort, indem du das Dokument signierst."
+msgstr "Bitte unterschreiben Sie das Dokument, um fortzufahren."
 
 #: packages/email/template-components/template-document-invite.tsx
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Continue by viewing the document."
-msgstr "Fahre fort, indem du das Dokument ansiehst."
+msgstr "Bitte sehen Sie sich das Dokument an, um fortzufahren."
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "Continue to login"
@@ -3544,7 +3544,7 @@ msgstr "Kopieren Sie den teilbaren Link"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Copy Shareable Link"
-msgstr "Kopiere den teilbaren Link"
+msgstr "Teilbaren Link kopieren"
 
 #: apps/remix/app/components/general/document/document-page-view-recipients.tsx
 #: apps/remix/app/components/general/document/document-recipient-link-copy-dialog.tsx
@@ -3584,7 +3584,7 @@ msgstr "Erstellen"
 
 #: packages/email/template-components/template-document-self-signed.tsx
 msgid "Create a <0>free account</0> to access your signed documents at any time."
-msgstr "Erstelle ein <0>kostenfreies Konto</0>, um jederzeit auf deine unterzeichneten Dokumente zuzugreifen."
+msgstr "Mit einem <0>kostenfreien Konto</0> können Sie jederzeit auf Ihre unterzeichneten Dokumente zugreifen."
 
 #: apps/remix/app/components/forms/signup.tsx
 msgid "Create a new account"
@@ -4372,7 +4372,7 @@ msgstr "Sie haben diese E-Mail nicht erwartet? <0>Klicken Sie hier, um den Absen
 
 #: packages/email/templates/reset-password.tsx
 msgid "Didn't request a password change? We are here to help you secure your account, just <0>contact us</0>."
-msgstr "Du hast keine Passwortänderung angefordert? Wir helfen dir, dein Konto zu sichern, kontaktiere uns einfach <0>hier</0>."
+msgstr "Sie haben keine Passwortänderung angefordert? Wir helfen Ihnen, Ihr Konto zu sichern. Schreiben Sie uns einfach <0>hier</0>."
 
 #: apps/remix/app/components/general/template/template-direct-link-badge.tsx
 #: apps/remix/app/components/tables/templates-table.tsx
@@ -4576,7 +4576,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
 msgid "Document already signed"
-msgstr ""
+msgstr "Dokument bereits unterschrieben"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/complete.tsx
 msgid "Document Approved"
@@ -4614,7 +4614,7 @@ msgstr "Dokument fertiggestellt"
 
 #: apps/remix/app/components/embed/embed-document-completed.tsx
 msgid "Document Completed"
-msgstr ""
+msgstr "Dokument abgeschlossen"
 
 #: packages/ui/components/document/document-email-checkboxes.tsx
 #: packages/ui/components/document/document-email-checkboxes.tsx
@@ -6400,7 +6400,7 @@ msgstr "Passwort vergessen?"
 #: apps/remix/app/routes/_unauthenticated+/forgot-password.tsx
 #: packages/email/template-components/template-forgot-password.tsx
 msgid "Forgot your password?"
-msgstr "Hast du dein Passwort vergessen?"
+msgstr "Passwort vergessen?"
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgctxt "Plan price"
@@ -6663,7 +6663,7 @@ msgstr "Hier können Sie Branding-Präferenzen für Ihre Organisation festlegen.
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.branding.tsx
 msgid "Here you can set branding preferences for your team."
-msgstr "Hier kannst du die Branding-Einstellungen für dein Team festlegen."
+msgstr "Hier legen Sie die Branding-Einstellungen für Ihr Team fest."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.certificates.tsx
 msgid "Here you can set certificate and audit log preferences for your organisation. Teams will inherit these settings by default."
@@ -6831,7 +6831,7 @@ msgstr "Wenn Sie die Staging-Umgebung verwenden, stellen Sie sicher, dass Sie di
 
 #: apps/remix/app/components/general/document-signing/document-signing-sender-disabled-page.tsx
 msgid "If you believe this is a mistake, please contact the sender directly."
-msgstr ""
+msgstr "Wenn Sie das für einen Irrtum halten, wenden Sie sich bitte direkt an den Absender."
 
 #: packages/email/template-components/template-account-disabled.tsx
 msgid "If you believe this was a mistake, contact us at <0>{supportEmail}</0>."
@@ -7162,7 +7162,7 @@ msgstr "Es ist momentan nicht Ihre Runde zum Unterschreiben. Bitte schauen Sie b
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/waiting.tsx
 msgid "It's currently not your turn to sign. You will receive an email with instructions once it's your turn to sign the document."
-msgstr "Es ist derzeit nicht deine Reihe zu unterschreiben. Du erhältst eine E-Mail mit Anweisungen, sobald es deine Reihe ist, das Dokument zu unterschreiben."
+msgstr "Sie sind noch nicht an der Reihe. Sobald Sie unterschreiben können, erhalten Sie eine E-Mail mit allen Hinweisen."
 
 #: apps/remix/app/utils/toast-error-messages.ts
 msgid "It's not your turn to sign yet"
@@ -7456,11 +7456,11 @@ msgstr ""
 
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 msgid "Loading document..."
-msgstr "Lade Dokument..."
+msgstr "Dokument wird geladen …"
 
 #: packages/ui/components/recipient/recipient-autocomplete-input.tsx
 msgid "Loading suggestions..."
-msgstr "Lade Vorschläge ..."
+msgstr "Vorschläge werden geladen …"
 
 #: apps/remix/app/components/embed/embed-client-loading.tsx
 #: apps/remix/app/components/general/default-recipients-multiselect-combobox.tsx
@@ -8130,7 +8130,7 @@ msgstr "Noch keine Ordner."
 
 #: apps/remix/app/components/embed/embed-document-completed.tsx
 msgid "No further action is required"
-msgstr ""
+msgstr "Sie müssen nichts weiter tun"
 
 #: apps/remix/app/components/embed/embed-document-rejected.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/rejected.tsx
@@ -8428,7 +8428,7 @@ msgstr "Sobald Sie den QR-Code gescannt oder den Code manuell eingegeben haben, 
 
 #: apps/remix/app/components/dialogs/organisation-email-domain-records-dialog.tsx
 msgid "Once you update your DNS records, it may take up to 48 hours for it to be propogated. Once the DNS propagation is complete you will need to come back and press the \"Sync\" domains button."
-msgstr "Nachdem du deine DNS-Einträge aktualisiert hast, kann es bis zu 48 Stunden dauern, bis sie verbreitet sind. Sobald die DNS-Propagation abgeschlossen ist, musst du zurückkehren und die Schaltfläche \"Domains synchronisieren\" drücken."
+msgstr "Nachdem Sie Ihre DNS-Einträge aktualisiert haben, kann es bis zu 48 Stunden dauern, bis sie überall gelten. Sobald das geschehen ist, kehren Sie bitte hierher zurück und klicken auf \"Domains synchronisieren\"."
 
 #: packages/lib/constants/template.ts
 msgid "Once your template is set up, share the link anywhere you want. The person who opens the link will be able to enter their information in the direct link recipient field and complete any other fields assigned to them."
@@ -8704,7 +8704,7 @@ msgstr "Organisationen ohne Transport verwenden den systemweiten Standard-Mailer
 
 #: apps/remix/app/components/general/folder/folder-card.tsx
 msgid "Organise your documents"
-msgstr "Organisiere deine Dokumente"
+msgstr "Ordnen Sie Ihre Dokumente"
 
 #: apps/remix/app/components/dialogs/organisation-group-create-dialog.tsx
 msgid "Organise your members into groups which can be assigned to teams"
@@ -8712,7 +8712,7 @@ msgstr "Organisieren Sie Ihre Mitglieder in Gruppen, die Teams zugewiesen werden
 
 #: apps/remix/app/components/general/folder/folder-card.tsx
 msgid "Organise your templates"
-msgstr "Organisiere deine Vorlagen"
+msgstr "Ordnen Sie Ihre Vorlagen"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "Organize your documents and templates"
@@ -9046,11 +9046,11 @@ msgstr "Tarife ohne Transport verwenden den systemweiten Standard-Mailer."
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-invite.tsx
 msgid "Please {0} your document<0/>\"{documentName}\""
-msgstr "Bitte {0} dein Dokument<0/>\"{documentName}\""
+msgstr "Bitte {0} Sie Ihr Dokument<0/>\"{documentName}\""
 
 #: packages/email/templates/document-invite.tsx
 msgid "Please {action} your document {documentName}"
-msgstr "Bitte {action} dein Dokument {documentName}"
+msgstr "Bitte {action} Sie Ihr Dokument {documentName}"
 
 #: packages/lib/jobs/definitions/emails/send-signing-email.handler.ts
 msgid "Please {recipientActionVerb} this document"
@@ -9058,11 +9058,11 @@ msgstr "Bitte {recipientActionVerb} dieses Dokument"
 
 #: packages/lib/jobs/definitions/emails/send-signing-email.handler.ts
 msgid "Please {recipientActionVerb} this document created by your direct template"
-msgstr "Bitte {recipientActionVerb} dieses Dokument, das von deiner direkten Vorlage erstellt wurde"
+msgstr "Bitte {recipientActionVerb} Sie dieses Dokument, das über Ihre direkte Vorlage erstellt wurde"
 
 #: packages/lib/jobs/definitions/emails/send-signing-email.handler.ts
 msgid "Please {recipientActionVerb} your document"
-msgstr "Bitte {recipientActionVerb} dein Dokument"
+msgstr "Bitte {recipientActionVerb} Sie Ihr Dokument"
 
 #: apps/remix/app/components/dialogs/organisation-member-invite-dialog.tsx
 msgid "Please check the CSV file and make sure it is according to our format"
@@ -9076,7 +9076,7 @@ msgstr "Bitte überprüfen Sie bei der übergeordneten Anwendung weitere Informa
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/waiting.tsx
 msgid "Please check your email for updates."
-msgstr "Bitte überprüfe deine E-Mail auf Updates."
+msgstr "Neuigkeiten erhalten Sie per E-Mail."
 
 #: apps/remix/app/routes/_unauthenticated+/reset-password.$token.tsx
 msgid "Please choose your new password"
@@ -9092,7 +9092,7 @@ msgstr "Bitte schließen Sie die CAPTCHA‑Prüfung ab, bevor Sie sich anmelden.
 #: apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 msgid "Please complete the document once reviewed"
-msgstr "Bitte das Dokument nach Überprüfung abschließen"
+msgstr "Bitte schließen Sie das Dokument ab, sobald Sie es gelesen haben"
 
 #: apps/remix/app/routes/embed+/v1+/authoring+/document.edit.$id.tsx
 #: apps/remix/app/routes/embed+/v1+/authoring+/template.edit.$id.tsx
@@ -9101,11 +9101,11 @@ msgstr "Bitte konfigurieren Sie zuerst das Dokument"
 
 #: packages/lib/server-only/auth/send-confirmation-email.ts
 msgid "Please confirm your email"
-msgstr "Bitte bestätige deine E-Mail"
+msgstr "Bitte bestätigen Sie Ihre E-Mail"
 
 #: packages/email/templates/confirm-email.tsx
 msgid "Please confirm your email address"
-msgstr "Bitte bestätige deine E-Mail-Adresse"
+msgstr "Bitte bestätigen Sie Ihre E-Mail-Adresse"
 
 #: apps/remix/app/components/embed/embed-paywall.tsx
 msgid "Please contact <0>support</0> if you have any questions."
@@ -9113,7 +9113,7 @@ msgstr "Bitte kontaktieren Sie <0>den Support</0>, wenn Sie Fragen haben."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Please contact support at {SUPPORT_EMAIL} and we will review your account."
-msgstr "Bitte kontaktiere den Support unter {SUPPORT_EMAIL}, und wir werden dein Konto überprüfen."
+msgstr "Bitte wenden Sie sich an den Support unter {SUPPORT_EMAIL}. Wir prüfen Ihr Konto dann."
 
 #: apps/remix/app/components/dialogs/envelope-delete-dialog.tsx
 msgid "Please contact support if you would like to revert this action."
@@ -9129,7 +9129,7 @@ msgstr "Bitte schließen Sie diesen Tab nicht. Der Signaturanbieter finalisiert 
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Please enter a number"
-msgstr "Bitte gib eine Zahl ein"
+msgstr "Bitte geben Sie eine Zahl ein"
 
 #: apps/remix/app/components/dialogs/sign-field-number-dialog.tsx
 msgid "Please enter a valid number"
@@ -9141,15 +9141,15 @@ msgstr ""
 
 #: apps/remix/app/components/dialogs/sign-field-text-dialog.tsx
 msgid "Please enter a value"
-msgstr "Bitte gib einen Wert ein"
+msgstr "Bitte geben Sie einen Wert ein"
 
 #: apps/remix/app/components/dialogs/sign-field-email-dialog.tsx
 msgid "Please enter your email address"
-msgstr "Bitte gib deine E-Mail-Adresse ein"
+msgstr "Bitte geben Sie Ihre E-Mail-Adresse ein"
 
 #: apps/remix/app/components/dialogs/sign-field-name-dialog.tsx
 msgid "Please enter your full name"
-msgstr "Bitte gib deinen vollständigen Namen ein"
+msgstr "Bitte geben Sie Ihren vollständigen Namen ein"
 
 #: apps/remix/app/components/dialogs/sign-field-initials-dialog.tsx
 msgid "Please enter your initials"
@@ -9157,7 +9157,7 @@ msgstr "Bitte geben Sie Ihre Initialen ein"
 
 #: apps/remix/app/components/embed/embed-document-completed.tsx
 msgid "Please follow any instructions provided within the parent application."
-msgstr ""
+msgstr "Bitte folgen Sie den Hinweisen auf der Seite, auf der Sie unterschrieben haben."
 
 #: apps/remix/app/components/general/document-signing/document-signing-mobile-widget.tsx
 msgid "Please mark as viewed to complete"
@@ -9274,7 +9274,7 @@ msgstr "Bitte laden Sie ein Logo hoch"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Please upload a valid image file."
-msgstr ""
+msgstr "Bitte laden Sie eine gültige Bilddatei hoch."
 
 #: packages/lib/constants/i18n.ts
 msgid "Polish"
@@ -9864,12 +9864,12 @@ msgstr "Erinnerung: {0}"
 #: packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts
 #: packages/lib/server-only/document/resend-document.ts
 msgid "Reminder: {0} invited you to {recipientActionVerb} a document"
-msgstr "Erinnerung: {0} hat dich eingeladen, ein Dokument zu {recipientActionVerb}"
+msgstr "Erinnerung: {0} hat Sie eingeladen, ein Dokument zu {recipientActionVerb}"
 
 #. placeholder {0}: _(actionVerb).toLowerCase()
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Reminder: Please {0} your document<0/>\"{documentName}\""
-msgstr "Erinnerung: Bitte {0} dein Dokument<0/>\"{documentName}\""
+msgstr "Erinnerung: Bitte {0} Sie Ihr Dokument<0/>\"{documentName}\""
 
 #. placeholder {0}: envelope.title
 #: packages/lib/jobs/definitions/internal/process-signing-reminder.handler.ts
@@ -9882,7 +9882,7 @@ msgstr "Erinnerung: Bitte {recipientActionVerb} dieses Dokument"
 
 #: packages/lib/server-only/document/resend-document.ts
 msgid "Reminder: Please {recipientActionVerb} your document"
-msgstr "Erinnerung: Bitte {recipientActionVerb} dein Dokument"
+msgstr "Erinnerung: Bitte {recipientActionVerb} Sie Ihr Dokument"
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.reminders.tsx
@@ -10478,7 +10478,7 @@ msgstr "Wählen Sie ein Ziel für diesen Ordner aus."
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page-renderer.tsx
 msgid "Select a field type"
-msgstr "Wähle einen Feldtyp aus"
+msgstr "Feldtyp auswählen"
 
 #: apps/remix/app/components/dialogs/organisation-create-dialog.tsx
 msgid "Select a plan"
@@ -10784,7 +10784,7 @@ msgstr "Absender"
 #: apps/remix/app/components/embed/embed-sender-disabled.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-sender-disabled-page.tsx
 msgid "Sender Account Disabled"
-msgstr ""
+msgstr "Konto des Absenders gesperrt"
 
 #: apps/remix/app/routes/_recipient+/report.$token.tsx
 msgid "Sender reported"
@@ -10854,7 +10854,7 @@ msgstr "Richten Sie Ihre Vorlageneigenschaften und Empfängerinformationen ein"
 
 #: packages/email/templates/admin-user-created.tsx
 msgid "Set your password for Documenso"
-msgstr "Lege dein Passwort für Documenso fest"
+msgstr "Legen Sie Ihr Passwort für Documenso fest"
 
 #: apps/remix/app/components/general/app-command-menu.tsx
 #: apps/remix/app/components/general/app-command-menu.tsx
@@ -10987,7 +10987,7 @@ msgstr "Dokument unterschreiben"
 #: apps/remix/app/components/general/document-signing/document-signing-page-view-v2.tsx
 #: packages/email/template-components/template-document-reminder.tsx
 msgid "Sign Document"
-msgstr "Dokument signieren"
+msgstr "Dokument unterschreiben"
 
 #: apps/remix/app/routes/_recipient+/_layout.tsx
 msgid "Sign Document - Documenso"
@@ -11170,7 +11170,7 @@ msgstr "Unterzeichner"
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Signer Events"
-msgstr "Signer-Ereignisse"
+msgstr "Ereignisse der Unterzeichnenden"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role plural name"
@@ -11466,7 +11466,7 @@ msgstr "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut oder kontaktiere
 
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 msgid "Something went wrong. Please try again."
-msgstr "Etwas ist schiefgelaufen. Bitte versuche es erneut."
+msgstr "Etwas ist schiefgelaufen. Bitte versuchen Sie es noch einmal."
 
 #: apps/remix/app/components/general/document/document-audit-log-download-button.tsx
 msgid "Sorry, we were unable to download the audit logs. Please try again later."
@@ -11993,7 +11993,7 @@ msgstr "Vorlageneditor"
 
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 msgid "Template has been removed from your public profile."
-msgstr "Vorlage ist von Deinem öffentlichen Profil entfernt worden."
+msgstr "Die Vorlage wurde aus Ihrem öffentlichen Profil entfernt."
 
 #: apps/remix/app/components/dialogs/public-profile-template-manage-dialog.tsx
 msgid "Template has been updated."
@@ -12156,7 +12156,7 @@ msgstr "Vielen Dank, dass Sie Documenso zur elektronischen Unterzeichnung Ihrer 
 
 #: packages/email/template-components/template-forgot-password.tsx
 msgid "That's okay, it happens! Click the button below to reset your password."
-msgstr "Das ist in Ordnung, das passiert! Klicke auf den Button unten, um dein Passwort zurückzusetzen."
+msgstr "Das kann passieren. Über die Schaltfläche unten setzen Sie Ihr Passwort zurück."
 
 #: apps/remix/app/components/dialogs/admin-user-delete-dialog.tsx
 msgid "The account has been deleted successfully."
@@ -12388,11 +12388,11 @@ msgstr "Das folgende Team wurde gelöscht. Sie können nicht mehr auf dieses Tea
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "The image could not be loaded. Please try again."
-msgstr ""
+msgstr "Das Bild ließ sich nicht laden. Bitte versuchen Sie es noch einmal."
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "The image must be smaller than 5MB."
-msgstr ""
+msgstr "Das Bild darf höchstens 5 MB groß sein."
 
 #: apps/remix/app/components/general/admin-license-card.tsx
 msgid "The license key has been copied to your clipboard"
@@ -12749,7 +12749,7 @@ msgstr ""
 
 #: packages/email/template-components/template-document-super-delete.tsx
 msgid "This document can not be recovered, if you would like to dispute the reason for future documents please contact support."
-msgstr "Dieses Dokument kann nicht wiederhergestellt werden. Wenn du den Grund für zukünftige Dokumente anfechten möchtest, kontaktiere bitte den Support."
+msgstr "Dieses Dokument kann nicht wiederhergestellt werden. Wenn Sie den Grund für künftige Dokumente anfechten möchten, wenden Sie sich bitte an den Support."
 
 #: apps/remix/app/components/embed/authoring/configure-document-upload.tsx
 msgid "This document cannot be changed"
@@ -12765,11 +12765,11 @@ msgstr "Dieses Dokument konnte derzeit nicht gelöscht werden. Bitte versuchen S
 
 #: apps/remix/app/components/dialogs/envelope-download-dialog.tsx
 msgid "This document could not be downloaded at this time. Please try again."
-msgstr "Dieses Dokument konnte derzeit nicht heruntergeladen werden. Bitte versuche es erneut."
+msgstr "Das Dokument lässt sich gerade nicht herunterladen. Bitte versuchen Sie es noch einmal."
 
 #: apps/remix/app/components/dialogs/envelope-duplicate-dialog.tsx
 msgid "This document could not be duplicated at this time. Please try again."
-msgstr "Dieses Dokument konnte derzeit nicht dupliziert werden. Bitte versuche es erneut."
+msgstr "Das Dokument lässt sich gerade nicht duplizieren. Bitte versuchen Sie es noch einmal."
 
 #: apps/remix/app/components/dialogs/envelope-save-as-template-dialog.tsx
 msgid "This document could not be saved as a template at this time. Please try again."
@@ -12848,7 +12848,7 @@ msgstr ""
 
 #: apps/remix/app/components/general/envelope-signing/envelope-signing-complete-dialog.tsx
 msgid "This document was already signed and no further action was taken."
-msgstr ""
+msgstr "Dieses Dokument wurde bereits unterschrieben. Es wurde nichts weiter ausgeführt."
 
 #: apps/remix/app/components/general/template/template-page-view-documents-table.tsx
 msgid "This document was created by you or a team member using the template above."
@@ -12921,7 +12921,7 @@ msgstr "Dieser Ordner enthält mehrere Elemente. Wenn Sie ihn löschen, werden a
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "This image is invalid, please upload a valid image file."
-msgstr ""
+msgstr "Dieses Bild ist ungültig. Bitte laden Sie eine gültige Bilddatei hoch."
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-settings-dialog.tsx
 #: packages/ui/primitives/template-flow/add-template-settings.tsx
@@ -13119,7 +13119,7 @@ msgstr "Um diese Einladung anzunehmen, müssen Sie ein Konto erstellen."
 
 #: apps/remix/app/components/dialogs/team-member-create-dialog.tsx
 msgid "To add members to this team, they must first be invited to the organisation. Only organisation admins and managers can invite new members — please contact one of them to invite members on your behalf."
-msgstr "Um Mitglieder zu diesem Team hinzuzufügen, müssen sie zunächst in die Organisation eingeladen werden. Nur Administratoren und Manager der Organisation können neue Mitglieder einladen – bitte wende dich an eine dieser Personen, damit sie in deinem Namen Mitglieder einlädt."
+msgstr "Um Mitglieder zu diesem Team hinzuzufügen, müssen sie zuerst in die Organisation eingeladen werden. Nur Administratoren und Manager der Organisation können neue Mitglieder einladen. Bitte wenden Sie sich an eine dieser Personen, damit sie in Ihrem Namen Mitglieder einlädt."
 
 #: apps/remix/app/components/dialogs/team-member-create-dialog.tsx
 msgid "To add members to this team, you must first add them to the organisation."
@@ -13194,7 +13194,7 @@ msgstr "Um Zugang zu Ihrem Konto zu erhalten, bestätigen Sie bitte Ihre E-Mail-
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "To get started, please set your password by clicking the button below:"
-msgstr "Um zu beginnen, lege bitte dein Passwort fest, indem du auf den Button unten klickst:"
+msgstr "Legen Sie zu Beginn bitte über die Schaltfläche unten Ihr Passwort fest:"
 
 #. placeholder {0}: recipient.email
 #: apps/remix/app/components/general/document-signing/document-signing-auth-account.tsx
@@ -13460,7 +13460,7 @@ msgstr "Kann Code zur Wiederherstellung nicht kopieren"
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "Unable to create direct template access. Please try again later."
-msgstr "Direkter Zugriff auf die Vorlage kann nicht erstellt werden. Bitte versuche es später noch einmal."
+msgstr "Der direkte Zugriff auf die Vorlage lässt sich nicht erstellen. Bitte versuchen Sie es später noch einmal."
 
 #: apps/remix/app/components/general/organisations/organisation-invitations.tsx
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
@@ -13523,7 +13523,7 @@ msgstr "Zwei-Faktor-Authentifizierung kann nicht eingerichtet werden"
 #: apps/remix/app/components/embed/embed-document-signing-page-v1.tsx
 #: apps/remix/app/components/embed/multisign/multi-sign-document-signing-view.tsx
 msgid "Unable to sign document"
-msgstr ""
+msgstr "Das Dokument lässt sich nicht unterschreiben"
 
 #: apps/remix/app/components/forms/signin.tsx
 #: apps/remix/app/components/forms/signin.tsx
@@ -13536,7 +13536,7 @@ msgstr "Der Signaturvorgang kann nicht gestartet werden"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Unable to upload image"
-msgstr ""
+msgstr "Das Bild ließ sich nicht hochladen"
 
 #: apps/remix/app/components/general/document-signing/document-signing-auth-2fa.tsx
 #: apps/remix/app/components/general/document-signing/document-signing-auth-passkey.tsx
@@ -13867,7 +13867,7 @@ msgstr "Hochladen fehlgeschlagen"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Upload New Image"
-msgstr ""
+msgstr "Neues Bild hochladen"
 
 #: apps/remix/app/components/general/admin-global-settings-section.tsx
 msgid "Upload signature"
@@ -14284,7 +14284,7 @@ msgstr "Monatliche Nutzungsstatistiken organisationsübergreifend anzeigen, sort
 #: apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx
 #: packages/lib/server-only/pdf/render-certificate.ts
 msgid "Viewed"
-msgstr "Betrachtet"
+msgstr "Angesehen"
 
 #: packages/lib/constants/recipient-roles.ts
 msgctxt "Recipient role actioned"
@@ -14341,12 +14341,12 @@ msgstr "Warten auf andere, um zu unterschreiben"
 #: apps/remix/app/components/embed/embed-document-waiting-for-turn.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/waiting.tsx
 msgid "Waiting for Your Turn"
-msgstr "Warten auf deine Reihe"
+msgstr "Noch nicht an der Reihe"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
 #: apps/remix/app/routes/_recipient+/sign.$token+/_index.tsx
 msgid "Want to send slick signing links like this one? <0>Check out Documenso</0>."
-msgstr "Möchtest du schicke Signatur-Links wie diesen versenden? <0>Sieh dir Documenso an</0>."
+msgstr "Möchten Sie Signatur-Links wie diesen versenden? <0>Documenso ansehen</0>."
 
 #: apps/remix/app/routes/_profile+/_layout.tsx
 msgid "Want your own public profile?"
@@ -14402,7 +14402,7 @@ msgstr "Wir konnten die KI-Funktionen gerade nicht aktivieren. Bitte versuchen S
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 msgid "We couldn't remove this member. Please try again later."
-msgstr "Dieses Mitglied konnte nicht entfernt werden. Bitte versuche es später erneut."
+msgstr "Das Mitglied konnte nicht entfernt werden. Bitte versuchen Sie es später noch einmal."
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.groups.$id.tsx
 msgid "We couldn't update the group. Please try again."
@@ -14419,7 +14419,7 @@ msgstr "Der Anbieter konnte nicht aktualisiert werden. Bitte versuchen Sie es er
 
 #: apps/remix/app/components/dialogs/admin-organisation-delete-dialog.tsx
 msgid "We encountered an error while attempting to delete this organisation. Please try again later."
-msgstr "Beim Versuch, diese Organisation zu löschen, ist ein Fehler aufgetreten. Bitte versuche es später noch einmal."
+msgstr "Beim Löschen der Organisation ist ein Fehler aufgetreten. Bitte versuchen Sie es später noch einmal."
 
 #: packages/lib/client-only/providers/envelope-editor-provider.tsx
 #: packages/lib/client-only/providers/envelope-editor-provider.tsx
@@ -14433,7 +14433,7 @@ msgstr "Wir haben beim Erstellen der E-Mail einen Fehler festgestellt. Bitte ver
 
 #: apps/remix/app/components/dialogs/admin-user-create-dialog.tsx
 msgid "We encountered an error while creating the user. Please try again later."
-msgstr "Beim Erstellen des Benutzers ist ein Fehler aufgetreten. Bitte versuche es später erneut."
+msgstr "Beim Erstellen des Benutzers ist ein Fehler aufgetreten. Bitte versuchen Sie es später noch einmal."
 
 #: apps/remix/app/components/dialogs/template-direct-link-dialog.tsx
 msgid "We encountered an error while removing the direct template link. Please try again later."
@@ -14766,23 +14766,23 @@ msgstr "Wir sind alle leer"
 
 #: packages/email/template-components/template-document-pending.tsx
 msgid "We're still waiting for other signers to sign this document.<0/>We'll notify you as soon as it's ready."
-msgstr "Wir warten noch darauf, dass andere Unterzeichner dieses Dokument unterzeichnen.<0/>Wir benachrichtigen dich, sobald es bereit ist."
+msgstr "Die übrigen Unterschriften stehen noch aus.<0/>Wir geben Ihnen Bescheid, sobald das Dokument fertig ist."
 
 #: packages/email/templates/reset-password.tsx
 msgid "We've changed your password as you asked. You can now sign in with your new password."
-msgstr "Wir haben dein Passwort wie gewünscht geändert. Du kannst dich jetzt mit deinem neuen Passwort anmelden."
+msgstr "Wir haben Ihr Passwort wie gewünscht geändert. Sie können sich jetzt mit Ihrem neuen Passwort anmelden."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "We've noticed API activity on your account that exceeds the fair use limits of your current plan. As a precaution, new API activity has been temporarily paused pending review."
-msgstr "Wir haben API-Aktivitäten in deinem Konto festgestellt, die die Fair-Use-Grenzen deines aktuellen Tarifs überschreiten. Vorsorglich wurde neue API-Aktivität vorübergehend bis zur Überprüfung pausiert."
+msgstr "Wir haben in Ihrem Konto API-Aktivitäten festgestellt, die die Fair-Use-Grenzen Ihres aktuellen Tarifs überschreiten. Vorsorglich ist neue API-Aktivität bis zur Prüfung vorübergehend pausiert."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "We've noticed document activity on your account that exceeds the fair use limits of your current plan. As a precaution, new document activity has been temporarily paused pending review."
-msgstr "Wir haben Dokumentenaktivitäten in deinem Konto festgestellt, die die Fair-Use-Grenzen deines aktuellen Tarifs überschreiten. Vorsorglich wurde neue Dokumentenaktivität vorübergehend bis zur Überprüfung pausiert."
+msgstr "Wir haben in Ihrem Konto Dokumentenaktivitäten festgestellt, die die Fair-Use-Grenzen Ihres aktuellen Tarifs überschreiten. Vorsorglich ist neue Dokumentenaktivität bis zur Prüfung vorübergehend pausiert."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "We've noticed email sending activity on your account that exceeds the fair use limits of your current plan. As a precaution, new email activity has been temporarily paused pending review."
-msgstr "Wir haben E-Mail-Versandaktivitäten in deinem Konto festgestellt, die die Fair-Use-Grenzen deines aktuellen Tarifs überschreiten. Vorsorglich wurde neue E-Mail-Aktivität vorübergehend bis zur Überprüfung pausiert."
+msgstr "Wir haben in Ihrem Konto E-Mail-Versandaktivitäten festgestellt, die die Fair-Use-Grenzen Ihres aktuellen Tarifs überschreiten. Vorsorglich ist neue E-Mail-Aktivität bis zur Prüfung vorübergehend pausiert."
 
 #: apps/remix/app/components/general/document-signing/access-auth-2fa-form.tsx
 msgid "We've sent a 6-digit verification code to your email. Please enter it below to complete the document."
@@ -14883,7 +14883,7 @@ msgstr "Bekannte URL ist erforderlich"
 
 #: apps/remix/app/routes/_recipient+/sign.$token+/waiting.tsx
 msgid "Were you trying to edit this document instead?"
-msgstr "Hast du stattdessen versucht, dieses Dokument zu bearbeiten?"
+msgstr "Wollten Sie dieses Dokument stattdessen bearbeiten?"
 
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl._index.tsx
 msgid "What you can do with teams:"
@@ -14967,7 +14967,7 @@ msgstr "Ja"
 #: apps/remix/app/components/general/template/template-page-view-information.tsx
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You"
-msgstr "Du"
+msgstr "Sie"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You added a field"
@@ -15012,7 +15012,7 @@ msgstr "Sie sind dabei, <0>{0}</0> zu löschen. Alle mit dieser Organisation ver
 
 #: apps/remix/app/components/dialogs/admin-organisation-delete-dialog.tsx
 msgid "You are about to delete <0>{organisationName}</0>. This action is not reversible. All teams will be removed and all documents will be orphaned to the deleted-account service account."
-msgstr "Du bist dabei, <0>{organisationName}</0> zu löschen. Diese Aktion kann nicht rückgängig gemacht werden. Alle Teams werden entfernt und alle Dokumente werden dem Servicekonto des gelöschten Kontos zugeordnet."
+msgstr "Sie sind dabei, <0>{organisationName}</0> zu löschen. Das lässt sich nicht rückgängig machen. Alle Teams werden entfernt, und alle Dokumente gehen an das Servicekonto des gelöschten Kontos."
 
 #: apps/remix/app/components/dialogs/team-email-delete-dialog.tsx
 msgid "You are about to delete the following team email from <0>{teamName}</0>."
@@ -15075,7 +15075,7 @@ msgstr "Sie stehen kurz davor, den folgenden Benutzer aus <0>{teamName}</0> zu e
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-delete-dialog.tsx
 msgid "You are about to remove the following user from the organisation <0>{organisationName}</0>:"
-msgstr "Du bist dabei, den folgenden Benutzer aus der Organisation <0>{organisationName}</0> zu entfernen:"
+msgstr "Sie sind dabei, den folgenden Benutzer aus der Organisation <0>{organisationName}</0> zu entfernen:"
 
 #: apps/remix/app/components/dialogs/admin-team-member-delete-dialog.tsx
 msgid "You are about to remove the following user from the team <0>{teamName}</0>:"
@@ -15129,12 +15129,12 @@ msgstr "Sie aktualisieren derzeit <0>{0}</0>"
 
 #: apps/remix/app/components/dialogs/team-member-update-dialog.tsx
 msgid "You are currently updating <0>{memberName}</0>."
-msgstr "Du bearbeitest aktuell <0>{memberName}</0>."
+msgstr "Sie bearbeiten gerade <0>{memberName}</0>."
 
 #: apps/remix/app/components/dialogs/admin-organisation-member-update-dialog.tsx
 #: apps/remix/app/components/dialogs/organisation-member-update-dialog.tsx
 msgid "You are currently updating <0>{organisationMemberName}</0>."
-msgstr "Du bearbeitest aktuell <0>{organisationMemberName}</0>."
+msgstr "Sie bearbeiten gerade <0>{organisationMemberName}</0>."
 
 #: apps/remix/app/components/tables/settings-security-passkey-table-actions.tsx
 msgid "You are currently updating the <0>{passkeyName}</0> passkey."
@@ -15186,11 +15186,11 @@ msgstr "Sie können im Editor manuell Empfänger hinzufügen."
 
 #: packages/email/template-components/template-confirmation-email.tsx
 msgid "You can also copy and paste this link into your browser: {confirmationLink} (link expires in 1 hour)"
-msgstr "Du kannst diesen Link auch kopieren und in deinen Browser einfügen: {confirmationLink} (Link läuft in 1 Stunde ab)"
+msgstr "Sie können diesen Link auch kopieren und in Ihren Browser einfügen: {confirmationLink} (der Link gilt 1 Stunde)"
 
 #: packages/email/template-components/template-admin-user-created.tsx
 msgid "You can also copy and paste this link into your browser: {resetPasswordLink} (link expires in 24 hours)"
-msgstr "Du kannst diesen Link auch kopieren und in deinen Browser einfügen: {resetPasswordLink} (Link läuft in 24 Stunden ab)"
+msgstr "Sie können diesen Link auch kopieren und in Ihren Browser einfügen: {resetPasswordLink} (der Link gilt 24 Stunden)"
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.public-profile.tsx
 msgid "You can choose to enable or disable the profile for public view."
@@ -15211,7 +15211,7 @@ msgstr "Sie können den Zugriff so aktivieren, dass alle Organisationsmitglieder
 #: apps/remix/app/routes/_authenticated+/o.$orgUrl.settings.email.tsx
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.email.tsx
 msgid "You can manage your email preferences here."
-msgstr "Du kannst deine E-Mail-Einstellungen hier verwalten."
+msgstr "Ihre E-Mail-Einstellungen können Sie hier verwalten."
 
 #: apps/remix/app/components/general/envelope-editor/envelope-editor-fields-page.tsx
 msgid "You can only detect fields in draft envelopes"
@@ -15257,7 +15257,7 @@ msgstr "Sie können keine Gruppe löschen, die eine höhere Rolle hat als Sie."
 
 #: apps/remix/app/components/dialogs/envelope-item-delete-dialog.tsx
 msgid "You cannot delete this item because the document has been sent to recipients."
-msgstr "Du kannst dieses Element nicht löschen, weil das Dokument bereits an Empfänger gesendet wurde."
+msgstr "Sie können dieses Element nicht löschen, weil das Dokument bereits an Empfänger gesendet wurde."
 
 #: apps/remix/app/components/dialogs/team-group-update-dialog.tsx
 msgid "You cannot modify a group which has a higher role than you."
@@ -15350,7 +15350,7 @@ msgstr "Sie verwalten die Abrechnung für keine Organisation."
 
 #: packages/email/template-components/template-document-cancel.tsx
 msgid "You don't need to sign it anymore."
-msgstr "Du musst es nicht mehr unterschreiben."
+msgstr "Sie müssen es nicht mehr unterschreiben."
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You failed to validate a 2FA token for the document"
@@ -15372,7 +15372,7 @@ msgstr ""
 #. placeholder {0}: organisation.name
 #: packages/lib/server-only/organisation/create-organisation-member-invites.ts
 msgid "You have been invited to join {0} on Documenso"
-msgstr "Du wurdest eingeladen, {0} auf Documenso beizutreten"
+msgstr "Sie wurden eingeladen, {0} auf Documenso beizutreten"
 
 #: apps/remix/app/routes/_unauthenticated+/organisation.invite.$token.tsx
 msgid "You have been invited to join <0>{organisationName}</0> on Documenso."
@@ -15386,7 +15386,7 @@ msgstr "Sie wurden eingeladen, der folgenden Organisation beizutreten"
 #: packages/lib/jobs/definitions/emails/send-admin-recipient-removed-emails.handler.ts
 #: packages/lib/jobs/definitions/emails/send-recipient-removed-email.handler.ts
 msgid "You have been removed from a document"
-msgstr "Du wurdest von einem Dokument entfernt"
+msgstr "Sie wurden aus einem Dokument entfernt"
 
 #: packages/email/template-components/template-recipient-removed-by-admin.tsx
 msgid "You have been removed from the document \"{documentName}\" by an administrator, typically at the request of the document sender."
@@ -15408,7 +15408,7 @@ msgstr ""
 #: packages/lib/jobs/definitions/emails/send-signing-email.handler.ts
 #: packages/lib/server-only/document/resend-document.ts
 msgid "You have initiated the document {0} that requires you to {recipientActionVerb} it."
-msgstr "Du hast das Dokument {0} initiiert, das erfordert, dass du {recipientActionVerb}."
+msgstr "Sie haben das Dokument {0} angelegt, das Sie {recipientActionVerb} sollen."
 
 #: apps/remix/app/routes/_authenticated+/t.$teamUrl+/settings.tokens.tsx
 msgid "You have no API tokens yet. Your tokens will be shown here once you create them."
@@ -15468,7 +15468,7 @@ msgstr "Sie haben dieses Dokument abgelehnt"
 
 #: packages/email/template-components/template-document-self-signed.tsx
 msgid "You have signed “{documentName}”"
-msgstr "Du hast „{documentName}“ unterzeichnet"
+msgstr "Sie haben „{documentName}“ unterzeichnet"
 
 #: apps/remix/app/components/dialogs/organisation-leave-dialog.tsx
 msgid "You have successfully left this organisation."
@@ -15673,7 +15673,7 @@ msgstr "Sie haben einen Empfänger entfernt"
 
 #: packages/lib/utils/document-audit-logs.ts
 msgid "You removed a recipient as an administrator"
-msgstr ""
+msgstr "Sie haben als Administrator einen Empfänger entfernt"
 
 #. placeholder {0}: data.envelopeItemTitle
 #: packages/lib/utils/document-audit-logs.ts
@@ -15937,7 +15937,7 @@ msgstr "Ihr Dokument wurde erfolgreich erstellt"
 
 #: packages/email/template-components/template-document-super-delete.tsx
 msgid "Your document has been deleted by an admin!"
-msgstr "Dein Dokument wurde von einem Administrator gelöscht!"
+msgstr "Ihr Dokument wurde von einem Administrator gelöscht."
 
 #: apps/remix/app/components/dialogs/envelope-redistribute-dialog.tsx
 msgid "Your document has been resent successfully."
@@ -15957,7 +15957,7 @@ msgstr "Ihr Dokument wurde erfolgreich dupliziert."
 
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 msgid "Your document has been successfully renamed."
-msgstr "Dein Dokument wurde erfolgreich umbenannt."
+msgstr "Ihr Dokument wurde umbenannt."
 
 #: apps/remix/app/routes/embed+/v2+/authoring+/envelope.edit.$id.tsx
 msgid "Your document has been updated successfully"
@@ -16038,7 +16038,7 @@ msgstr "Ihre Organisation wurde erstellt."
 #: packages/email/templates/organisation-delete.tsx
 #: packages/email/templates/organisation-delete.tsx
 msgid "Your organisation has been deleted"
-msgstr "Deine Organisation wurde gelöscht"
+msgstr "Ihre Organisation wurde gelöscht"
 
 #: apps/remix/app/components/dialogs/organisation-delete-dialog.tsx
 msgid "Your organisation has been successfully deleted."
@@ -16070,15 +16070,15 @@ msgstr "Ihre Organisation nähert sich einem Fair-Use-Limit. Wenn Sie höhere Li
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating API requests faster than normal, so some requests are being temporarily throttled."
-msgstr "Deine Organisation erzeugt API-Anfragen schneller als gewöhnlich, daher werden einige Anfragen vorübergehend gedrosselt."
+msgstr "Ihre Organisation erzeugt API-Anfragen schneller als üblich. Einige Anfragen werden deshalb vorübergehend gedrosselt."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating documents faster than normal, so some requests are being temporarily throttled."
-msgstr "Deine Organisation erzeugt Dokumente schneller als gewöhnlich, daher werden einige Anfragen vorübergehend gedrosselt."
+msgstr "Ihre Organisation erzeugt Dokumente schneller als üblich. Einige Anfragen werden deshalb vorübergehend gedrosselt."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is generating emails faster than normal, so some requests are being temporarily throttled."
-msgstr "Deine Organisation erzeugt E-Mails schneller als gewöhnlich, daher werden einige Anfragen vorübergehend gedrosselt."
+msgstr "Ihre Organisation erzeugt E-Mails schneller als üblich. Einige Anfragen werden deshalb vorübergehend gedrosselt."
 
 #: packages/email/templates/organisation-limit-alert.tsx
 msgid "Your organisation is nearing its fair use limits for creating documents on your current plan. Once the limit is reached, new document activity will be temporarily paused."
@@ -16103,7 +16103,7 @@ msgstr "Ihr Passwort wurde erfolgreich aktualisiert."
 
 #: packages/email/template-components/template-reset-password.tsx
 msgid "Your password has been updated."
-msgstr "Dein Passwort wurde aktualisiert."
+msgstr "Ihr Passwort wurde aktualisiert."
 
 #: packages/email/templates/reset-password.tsx
 #: packages/lib/server-only/auth/send-reset-password.ts
@@ -16216,7 +16216,7 @@ msgstr "Ihre Vorlage wurde erfolgreich dupliziert."
 
 #: apps/remix/app/components/dialogs/envelope-rename-dialog.tsx
 msgid "Your template has been successfully renamed."
-msgstr "Deine Vorlage wurde erfolgreich umbenannt."
+msgstr "Ihre Vorlage wurde umbenannt."
 
 #: apps/remix/app/routes/embed+/v2+/authoring+/envelope.edit.$id.tsx
 msgid "Your template has been updated successfully"
@@ -16254,9 +16254,157 @@ msgstr "your-domain.com another-domain.com"
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom in"
-msgstr ""
+msgstr "Vergrößern"
 
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 #: packages/ui/primitives/signature-pad/signature-pad-upload.tsx
 msgid "Zoom out"
-msgstr ""
+msgstr "Verkleinern"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Email sent"
+msgstr "E-Mail versendet"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Content created"
+msgstr "Inhalt erstellt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Content deleted"
+msgstr "Inhalt gelöscht"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Content updated"
+msgstr "Inhalt geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Field created"
+msgstr "Feld erstellt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Field deleted"
+msgstr "Feld gelöscht"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Field updated"
+msgstr "Feld geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Recipient created"
+msgstr "Empfänger hinzugefügt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Recipient deleted"
+msgstr "Empfänger entfernt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document item created"
+msgstr "Dokumentteil hinzugefügt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document item deleted"
+msgstr "Dokumentteil entfernt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document item updated"
+msgstr "Dokumentteil geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document item PDF replaced"
+msgstr "PDF eines Dokumentteils ersetzt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Fields filled in automatically"
+msgstr "Felder automatisch ausgefüllt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Field filled in"
+msgstr "Feld ausgefüllt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Field cleared"
+msgstr "Feld geleert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Field prefilled"
+msgstr "Feld vorausgefüllt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document visibility updated"
+msgstr "Sichtbarkeit geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Access authentication updated"
+msgstr "Authentifizierung für den Zugang geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Signing authentication updated"
+msgstr "Authentifizierung für die Unterschrift geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document settings updated"
+msgstr "Einstellungen des Dokuments geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document opened"
+msgstr "Dokument geöffnet"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document viewed"
+msgstr "Dokument angesehen"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Recipient completed the document"
+msgstr "Empfänger hat das Dokument abgeschlossen"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Recipient's signing period expired"
+msgstr "Frist des Empfängers abgelaufen"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document title updated"
+msgstr "Titel geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document external ID updated"
+msgstr "Externe Kennung geändert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Document moved to team"
+msgstr "Dokument in ein Team verschoben"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Delegated document owner added"
+msgstr "Vertretung des Eigentümers hinzugefügt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Cloud signature: recipient authenticated"
+msgstr "Cloud-Signatur: Empfänger authentifiziert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Cloud signature: authentication failed"
+msgstr "Cloud-Signatur: Authentifizierung fehlgeschlagen"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Cloud signature: signature requested"
+msgstr "Cloud-Signatur: Unterschrift angefordert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Cloud signature: signature authorised"
+msgstr "Cloud-Signatur: Unterschrift freigegeben"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Cloud signature: document signed"
+msgstr "Cloud-Signatur: Dokument unterschrieben"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Two-factor code requested"
+msgstr "Code für die Zwei-Faktor-Prüfung angefordert"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Two-factor code confirmed"
+msgstr "Code der Zwei-Faktor-Prüfung bestätigt"
+
+#: packages/lib/server-only/pdf/format-pdf-date-time.ts
+msgid "Two-factor code rejected"
+msgstr "Code der Zwei-Faktor-Prüfung abgelehnt"
